@@ -6,6 +6,14 @@ A browser-based Realm vs Realm idle RPG inspired by classic fantasy MMORPGs.
 
 Idle Eden combines idle progression, character development, crafting, boss encounters, and large-scale realm warfare into a persistent fantasy world where players compete for realm dominance.
 
+## Code structure
+
+The HTML loads gameplay data followed by the scripts in `js/`. Each system has
+its own file; `ui.js` contains presentation helpers, while `game.js` holds
+shared state and starts the game. These are classic browser scripts sharing
+global state, so keep `game.js` last and preserve the script order in
+`index.html`.
+
 ---
 
 ## 🎮 Features
@@ -42,15 +50,21 @@ Idle Eden combines idle progression, character development, crafting, boss encou
   - Artifact
 - Procedurally generated names, quality, and appearance variants
 - Named unique finds recorded account-wide
+- Unique items are protected from auto-salvage
 
 ### Account Progression
-- Bestiary records first account/character kills, kill counts, locations, and observed drops
+- Adventurer's Journey provides 100 character objectives and one account-wide finale, completed by covering all 100 objectives across the roster. Objectives can be completed in any order; select a character to claim their rewards. Existing verifiable progress is credited, while newly tracked actions start counting when the Journey is added.
+- Journey objectives award Standing, Gold, and achievement score. Milestones at 10, 25, 50, 75, and 100 character objectives unlock account-wide titles and cosmetics. Exploration, collection, guild-level, and elite-raid objectives use shared account progress.
+- Bestiary records first account/character kills, kill milestones, rare and named variants, locations, and observed drops
 - Explore landmarks in zones unlocked by your character roster
+- Complete each zone's account-wide combat, champion, exploration, quest, and rare-item goals for Standing, achievement score, milestone XP, and a small capped bonus. Champions always drop a rare unique item.
 - Realm Standing ranks unlock account-wide titles and cosmetics
+- Charted-zone and completed-zone collection sets award titles, cosmetics, Standing, milestone XP, and modest capped bonuses at 25, 100, and 446 zones
 - Daily rotating objectives and collection completion
 - Guild levels, achievements, contributions, and small bonuses
 - Account progress is included in local saves and optional cloud backups
 - Guild progression is currently local to the contributing account, not shared with other members
+- Progression pacing has not yet been calibrated to the 8–12 week target; the existing level and Mastery gates can take substantially longer.
 
 ### Boss Content
 - Frontier Boss: Pilzpower
