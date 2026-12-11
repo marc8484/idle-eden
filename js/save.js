@@ -593,6 +593,12 @@ async function signInWithGoogle(){
 
     if(!firebaseAuth || !firebaseModules) return;
 
+    if(window.idleEdenDesktop){
+        setCloudStatus("Finish signing in with Google in your web browser, then return here.");
+        window.idleEdenDesktop.openSignIn();
+        return;
+    }
+
     try{
         setCloudStatus("Opening Google sign-in...");
         await firebaseModules.signInWithPopup(
@@ -820,6 +826,7 @@ async function initializeFirebase(){
         firebaseModules={
             GoogleAuthProvider:authSdk.GoogleAuthProvider,
             signInWithPopup:authSdk.signInWithPopup,
+            signInWithCredential:authSdk.signInWithCredential,
             signOut:authSdk.signOut,
             ref:databaseSdk.ref,
             get:databaseSdk.get,
@@ -834,6 +841,20 @@ async function initializeFirebase(){
             serverTimestamp:databaseSdk.serverTimestamp
         };
         updateCloudControls();
+
+        if(window.idleEdenDesktop){
+            window.idleEdenDesktop.onAuthCredential(async function(received){
+                try{
+                    await firebaseModules.signInWithCredential(
+                        firebaseAuth,
+                        firebaseModules.GoogleAuthProvider.credential(received.idToken,received.accessToken)
+                    );
+                }catch(error){
+                    setCloudStatus("Google sign-in failed: "+error.message,true);
+                    console.error("Desktop sign-in failed.",error);
+                }
+            });
+        }
 
         authSdk.onAuthStateChanged(firebaseAuth,function(user){
             firebaseUser=user;

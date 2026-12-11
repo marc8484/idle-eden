@@ -8,6 +8,12 @@
         ".write": "auth != null && auth.uid === $uid"
       }
     },
+    "herald": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
     "guildDirectory": {
       ".read": "auth != null",
       ".indexOn": ["createdAt"],

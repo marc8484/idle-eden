@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idle Eden | Sign in</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1c1f1d;color:#e8e4d7;font-family:Georgia,serif;text-align:center;}
+button{padding:10px 22px;font-size:16px;background:#41554a;color:#fff;border:1px solid #e8e4d7;cursor:pointer;}
+#status{min-height:1.5em;}
+</style>
+</head>
+<body>
+<main>
+    <h1>Idle Eden</h1>
+    <p>Sign in with Google to use cloud saves, guilds and the Herald in the desktop app.</p>
+    <button type="button" id="signIn">Continue with Google</button>
+    <p id="status" role="status"></p>
+</main>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+const app = initializeApp({
+    apiKey: "AIzaSyD1in7uy0Rz2_vrpBy_wselBSosoep81IQ",
+    authDomain: "idle-eden.firebaseapp.com",
+    databaseURL: "https://idle-eden-default-rtdb.firebaseio.com",
+    projectId: "idle-eden",
+    storageBucket: "idle-eden.firebasestorage.app",
+    messagingSenderId: "653263856436",
+    appId: "1:653263856436:web:c93f23f57c14a74ba9bb61"
+});
+const status = document.getElementById("status");
+
+document.getElementById("signIn").addEventListener("click", async () => {
+    status.textContent = "Opening Google sign-in...";
+    try {
+        const result = await signInWithPopup(getAuth(app), new GoogleAuthProvider());
+        const credential = GoogleAuthProvider.credentialFromResult(result);
+        const params = new URLSearchParams();
+        if (credential.idToken) params.set("idToken", credential.idToken);
+        if (credential.accessToken) params.set("accessToken", credential.accessToken);
+        status.textContent = "Signed in. Returning to Idle Eden... You can close this tab.";
+        window.location.href = "idleeden://auth?" + params.toString();
+    } catch (error) {
+        status.textContent = "Sign-in failed: " + error.message;
+    }
+});
+</script>
+</body>
+</html>
