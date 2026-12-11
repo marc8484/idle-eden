@@ -208,6 +208,8 @@ function showCombatHitEffect(isIncoming){
     );
     if(!effectLayer) return;
 
+    animateBattleActor(isIncoming ? "combatSceneTarget" : "combatScenePlayer","is-attacking");
+    animateBattleActor(isIncoming ? "combatScenePlayer" : "combatSceneTarget","is-hit");
     const effects=["slash","impact","sparks","fire","frost"];
     let effectIndex;
     if(window.crypto && typeof window.crypto.getRandomValues==="function"){
@@ -224,6 +226,152 @@ function showCombatHitEffect(isIncoming){
     window.setTimeout(function(){
         effect.remove();
     },700);
+}
+
+function animateBattleActor(id,className){
+    const actor=document.getElementById(id);
+    actor.classList.remove(className);
+    void actor.offsetWidth;
+    actor.classList.add(className);
+    window.setTimeout(function(){ actor.classList.remove(className); },400);
+}
+
+function renderBattleInteractions(){
+    const companion=activeCompanion();
+    const status=document.getElementById("companionStatus");
+    const characterId=player.name ? player.characterId : "";
+    if(status.dataset.characterId!==characterId){
+        status.dataset.characterId=characterId;
+        status.textContent="";
+    }
+    const select=document.getElementById("companionSelect");
+    select.disabled=!player.name;
+    Array.from(select.options).forEach(function(option){
+        const definition=companionDefinitions.find(function(candidate){
+            return candidate.id===option.value;
+        });
+        option.disabled=Boolean(definition && player.level<definition.level);
+    });
+    select.value=companion ? companion.id : "";
+    document.getElementById("companionDescription").textContent=companion
+        ? companion.name+": "+companion.description+" PvE only."
+        : "Choose one support companion as your character levels up. Bonuses apply only in PvE.";
+    const image=document.getElementById("combatCompanionImage");
+    image.hidden=!companion;
+    if(companion){
+        const path="assets/gameplay/portraits/"+companion.portrait+".png";
+        if(image.getAttribute("src")!==path) image.src=path;
+    }
+
+    const remaining=Math.max(0,player.activeStrikeUntil-Date.now());
+    const inArena=Boolean(player.rvrArena && player.rvrArena.match);
+    const ready=Boolean(player.name && player.target && !inArena && remaining===0);
+    const strikeButton=document.getElementById("activeStrikeButton");
+    const targetButton=document.getElementById("combatSceneTarget");
+    strikeButton.disabled=!ready;
+    targetButton.disabled=!ready;
+    targetButton.setAttribute("aria-label",ready
+        ? "Strike "+player.target.name
+        : "Manual strike unavailable");
+    document.getElementById("activeStrikeStatus").textContent=!player.name || !player.target
+        ? "Create a character to strike."
+        : inArena ? "Manual strikes are unavailable during an arena match."
+            : remaining>0 ? "Strike ready in "+Math.ceil(remaining/1000)+"s."
+                : "Strike ready.";
+    document.getElementById("combatScenePlayer").classList.toggle("is-present",Boolean(player.name));
+    targetButton.classList.toggle("is-present",Boolean(player.target));
+}
+
+function renderBattleMoments(){
+    const container=document.getElementById("battleMoments");
+    const moments=battleMoments.filter(function(moment){
+        return player.name && moment.characterId===player.characterId;
+    }).slice(0,5);
+    const key=JSON.stringify([player.characterId,moments]);
+    if(container.dataset.renderKey===key) return;
+    container.dataset.renderKey=key;
+    container.textContent="";
+    if(moments.length===0){
+        const empty=document.createElement("span");
+        empty.className="stat";
+        empty.textContent="Rare finds, encounters, and completed objectives appear here during this session.";
+        container.appendChild(empty);
+        return;
+    }
+    moments.forEach(function(moment){
+        const button=document.createElement("button");
+        button.type="button";
+        button.textContent=moment.message+" · View";
+        button.addEventListener("click",function(){ showGamePanel(moment.panel); });
+        container.appendChild(button);
+    });
+}
+
+const interactiveMapLocations=[
+    {id:0,x:76,y:39},{id:1,x:75,y:51},{id:2,x:59,y:27},
+    {id:3,x:60,y:10},{id:4,x:31,y:90},{id:6,x:30,y:77},
+    {id:7,x:37,y:17},{id:8,x:55,y:61},{id:9,x:43,y:69},{id:10,x:15,y:72}
+];
+
+function renderInteractiveWorldMap(){
+    const map=document.getElementById("interactiveWorldMap");
+    const characterId=player.name ? player.characterId : "";
+    if(map.dataset.characterId!==characterId || !map.dataset.selected){
+        map.dataset.characterId=characterId;
+        const current=getCurrentZoneForPlayer();
+        map.dataset.selected=String(interactiveMapLocations.some(function(location){
+            return location.id===current.id;
+        }) ? current.id : interactiveMapLocations[0].id);
+    }
+    if(!map.dataset.initialized){
+        interactiveMapLocations.forEach(function(location,index){
+            const marker=document.createElement("button");
+            marker.type="button";
+            marker.className="map-pin";
+            marker.dataset.zoneId=String(location.id);
+            marker.style.left=location.x+"%";
+            marker.style.top=location.y+"%";
+            marker.textContent=String(index+1);
+            marker.addEventListener("click",function(){
+                map.dataset.selected=String(location.id);
+                renderInteractiveWorldMap();
+            });
+            map.appendChild(marker);
+        });
+        map.dataset.initialized="true";
+    }
+    const selectedId=Number(map.dataset.selected);
+    const selected=zones.find(function(zone){ return zone.id===selectedId; });
+    const current=getCurrentZoneForPlayer();
+    map.querySelectorAll(".map-pin").forEach(function(marker){
+        const zone=zones.find(function(candidate){ return candidate.id===Number(marker.dataset.zoneId); });
+        const unlocked=isZoneUnlocked(zone);
+        const isCurrent=Boolean(player.name && zone.id===current.id);
+        marker.classList.toggle("is-selected",zone.id===selectedId);
+        marker.classList.toggle("is-current",isCurrent);
+        marker.classList.toggle("is-locked",!unlocked);
+        marker.setAttribute("aria-pressed",String(zone.id===selectedId));
+        marker.setAttribute("aria-label",zone.name+"; "+zoneLevelLabel(zone)
+            +(isCurrent ? "; current zone" : unlocked ? "; unlocked" : "; locked"));
+        marker.title=marker.getAttribute("aria-label");
+    });
+    const unlocked=isZoneUnlocked(selected);
+    const isCurrent=Boolean(player.name && selected.id===current.id);
+    document.getElementById("mapDestination").textContent=selected.name+" · "
+        +zoneLevelLabel(selected)+" · "+(!player.name ? "Create a character to travel."
+            : isCurrent ? "Current zone" : unlocked ? "Available to travel" : "Locked");
+    const travel=document.getElementById("mapTravelButton");
+    travel.disabled=!player.name || !unlocked || isCurrent;
+    travel.textContent=isCurrent ? "Current zone" : "Travel to "+selected.name;
+}
+
+function travelToMapDestination(){
+    const selected=Number(document.getElementById("interactiveWorldMap").dataset.selected);
+    if(!interactiveMapLocations.some(function(location){ return location.id===selected; })){
+        document.getElementById("mapDestination").textContent="Select a valid destination.";
+        return;
+    }
+    travelToZone(selected);
 }
 
 function showFloatingDamage(layerId,damage,isIncoming){
@@ -518,6 +666,13 @@ function renderAbilityControls(prefix){
     const unavailableInArena=Boolean(match && (!arenaFighter || arenaFighter.hp<=0));
     button.disabled=!ability || cooldownRemaining>0 || unavailableInArena;
     button.textContent=ability ? ability.name : "Use Ability";
+    if(prefix==="combat"){
+        const sceneButton=document.getElementById("combatSceneAbilityButton");
+        sceneButton.disabled=button.disabled;
+        sceneButton.textContent=button.textContent;
+        sceneButton.title=descriptionElement.textContent;
+        document.getElementById("combatSceneAbilityStatus").textContent=statusElement.textContent;
+    }
 }
 
 function addLog(text){

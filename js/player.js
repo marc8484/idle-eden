@@ -37,6 +37,9 @@ function createDefaultPlayer(){
             gold:0
         },
         lastClassHealAt:0,
+        companionId:"",
+        companionHealAt:0,
+        activeStrikeUntil:0,
         abilityState:{
             cooldownUntil:0,
             activeUntil:0
@@ -380,6 +383,12 @@ function normalizePlayer(savedPlayer){
         player.titleId="";
     }
     player.lastClassHealAt=validArenaTimestamp(player.lastClassHealAt);
+    player.companionId=typeof player.companionId==="string"
+        && companionDefinitions.some(function(companion){
+            return companion.id===player.companionId && player.level>=companion.level;
+        }) ? player.companionId : "";
+    player.companionHealAt=validArenaTimestamp(player.companionHealAt);
+    player.activeStrikeUntil=validArenaTimestamp(player.activeStrikeUntil);
     const savedAbilityState=player.abilityState && typeof player.abilityState==="object"
         && !Array.isArray(player.abilityState) ? player.abilityState : {};
     player.abilityState={
@@ -498,7 +507,7 @@ function createCharacter(){
     player.lastClassHealAt=Date.now();
     activeCharacterId=player.characterId;
     player.hp=playerMaxHp();
-    lastDamageText="Create a character to enter combat.";
+    lastDamageText="Battle is underway.";
     document.getElementById("log").textContent="";
     createTarget();
 
@@ -527,7 +536,7 @@ function loadSelectedCharacter(){
     });
     activeCharacterId=character.characterId;
     normalizePlayer(cloneCharacter(savedCharacter));
-    lastDamageText="Create a character to enter combat.";
+    lastDamageText="Battle is underway.";
     document.getElementById("log").textContent="";
 
     if(player.name && !player.target){

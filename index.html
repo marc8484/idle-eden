@@ -3285,6 +3285,129 @@ input:focus,select:focus,button:focus-visible{
     .game-tab-buttons{grid-template-columns:1fr;}
     .game-tabs button{padding:8px 7px;}
 }
+
+.battle-layout{
+    grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);
+}
+.battle-log-section{grid-column:1;grid-row:1;}
+.combat-section{grid-column:2;grid-row:1;}
+.combat-section .combatants{flex-direction:column;gap:8px;}
+.combat-section .versus{text-align:center;}
+.combat-scene{min-height:320px;}
+.combat-scene-actor::before{
+    display:none;
+}
+.combat-scene-actor.is-present::before{
+    display:block;
+    bottom:28px;
+    width:88px;
+    height:110px;
+    border:2px solid #807769;
+    border-radius:42% 42% 18% 18%;
+    background:linear-gradient(90deg,#282e2d,#777469 48%,#303834);
+    box-shadow:inset 0 0 20px #111,0 6px 12px #080808;
+    filter:none;
+}
+.combat-scene-target.is-present::before{
+    background:linear-gradient(90deg,#302827,#785f5b 48%,#332c2c);
+}
+.combat-scene-sprite,.combat-scene-target .combat-scene-sprite{
+    width:76px;
+    height:76px;
+    margin-bottom:70px;
+    border:2px solid #8e8879;
+    border-radius:6px;
+}
+.combat-scene-target{
+    width:100%;
+    margin:0;
+    padding:0;
+    color:inherit;
+    background:none;
+    border:0;
+    box-shadow:none;
+    overflow:visible;
+}
+.combat-scene-target:hover,.combat-scene-target:disabled{
+    background:none;
+    border:0;
+    box-shadow:none;
+    transform:none;
+}
+.combat-scene-target:disabled{opacity:1;}
+.combat-scene-target:not(:disabled):hover .combat-scene-sprite{
+    outline:2px solid #c1d0bc;
+    outline-offset:3px;
+}
+.combat-scene-target:focus-visible{outline:2px solid #b5d3c4;}
+.combat-scene-actor.is-attacking{animation:battle-lunge .4s ease-out;}
+.combat-scene-target.is-attacking{animation:battle-lunge-reverse .4s ease-out;}
+.combat-scene-actor.is-hit{animation:battle-hit .35s ease-out;}
+.combat-scene-actor.is-casting{animation:battle-cast .4s ease-out;}
+@keyframes battle-lunge{50%{transform:translateX(20px)}}
+@keyframes battle-lunge-reverse{50%{transform:translateX(-20px)}}
+@keyframes battle-hit{35%{filter:brightness(1.7);transform:translateX(6px)}}
+@keyframes battle-cast{50%{filter:brightness(1.6) drop-shadow(0 0 12px #9ac9bc)}}
+.battle-companion{
+    position:absolute;
+    bottom:38px;
+    left:5%;
+    width:42px;
+    height:42px;
+    border:2px solid #a2ae9b;
+    border-radius:4px;
+    image-rendering:pixelated;
+}
+.battle-companion[hidden]{display:none;}
+.battle-actions,.companion-controls{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:6px;
+    margin-top:10px;
+}
+.battle-hint,.companion-status{margin:5px 0;}
+.battle-moments{
+    display:grid;
+    gap:4px;
+    margin:8px 0 12px;
+}
+.battle-moments button{
+    margin:0;
+    padding:7px 9px;
+    text-align:left;
+    font-weight:normal;
+    overflow-wrap:anywhere;
+}
+.realm-map-interactive{
+    position:relative;
+    width:min(100%,400px);
+    margin:auto;
+}
+.realm-map-interactive img{display:block;width:100%;height:auto;}
+.map-pin{
+    position:absolute;
+    width:28px;
+    height:28px;
+    margin:0;
+    padding:0;
+    transform:translate(-50%,-50%);
+    border:1px solid #e8e4d7;
+    border-radius:50%;
+    background:#202a28;
+    color:#fff;
+    font-size:12px;
+}
+.map-pin:hover{transform:translate(-50%,-50%);background:#41554a;}
+.map-pin.is-selected{background:#668875;color:#fff;outline:2px solid #fff;outline-offset:1px;}
+.map-pin.is-locked{background:#44413e;color:#e4ddd4;}
+.map-pin.is-current{border:3px solid #a9d8bd;}
+@media(max-width:760px){
+    .battle-layout{grid-template-columns:1fr;}
+    .battle-log-section{grid-column:1;grid-row:1;}
+    .combat-section{grid-column:1;grid-row:2;}
+    .combat-scene{min-height:260px;}
+}
 </style>
 </head>
 
@@ -3413,21 +3536,42 @@ input:focus,select:focus,button:focus-visible{
                         </div>
                         <button type="button" id="combatAbilityButton" onclick="useClassAbility()" disabled>Use Ability</button>
                     </div>
+                    <div class="companion-controls">
+                        <label for="companionSelect">Support companion</label>
+                        <select id="companionSelect" onchange="selectCompanion(this.value)">
+                            <option value="">None</option>
+                            <option value="scout">Frontier Scout — level 3</option>
+                            <option value="warden">Realm Warden — level 7</option>
+                            <option value="healer">Traveling Healer — level 12</option>
+                        </select>
+                    </div>
+                    <p class="stat companion-status" id="companionDescription"></p>
+                    <p class="stat" id="companionStatus" role="status"></p>
                 </section>
                 <section class="battle-log-section" aria-label="Battle log">
                     <div class="combat-scene" id="combatScene" role="group" aria-label="Animated 2D combat scene">
                         <div class="combat-scene-actor combat-scene-player" id="combatScenePlayer" data-realm="neutral">
                             <img class="combat-scene-sprite" id="combatScenePlayerImage" alt="" hidden>
+                            <img class="battle-companion" id="combatCompanionImage" alt="" hidden>
                             <span class="combat-scene-name" id="combatScenePlayerName">No character</span>
                             <div class="combat-scene-effect-layer" id="combatScenePlayerEffects" aria-hidden="true"></div>
                         </div>
                         <span class="combat-scene-versus" aria-hidden="true">VS</span>
-                        <div class="combat-scene-actor combat-scene-target" id="combatSceneTarget" data-realm="neutral">
+                        <button type="button" class="combat-scene-actor combat-scene-target" id="combatSceneTarget" data-realm="neutral" onclick="activeStrike()" disabled aria-label="Strike the current enemy">
                             <img class="combat-scene-sprite" id="combatSceneTargetImage" alt="" hidden>
                             <span class="combat-scene-name" id="combatSceneTargetName">Waiting for target</span>
                             <div class="combat-scene-effect-layer" id="combatSceneTargetEffects" aria-hidden="true"></div>
-                        </div>
+                        </button>
                     </div>
+                    <div class="battle-actions">
+                        <button type="button" id="activeStrikeButton" onclick="activeStrike()" disabled>Strike</button>
+                        <span class="stat" id="activeStrikeStatus">Create a character to strike.</span>
+                        <button type="button" id="combatSceneAbilityButton" onclick="useClassAbility()" disabled>Class Ability</button>
+                        <span class="stat" id="combatSceneAbilityStatus">Unavailable</span>
+                    </div>
+                    <p class="stat battle-hint">Click the enemy or use Strike for a modest hit every 5 seconds. Combat continues automatically.</p>
+                    <h3>Recent Battle Moments</h3>
+                    <div class="battle-moments" id="battleMoments" aria-label="Recent battle moments"></div>
                     <h3>Battle Log</h3>
                     <div class="log" id="log"></div>
                 </section>
@@ -3727,11 +3871,16 @@ input:focus,select:focus,button:focus-visible{
 
             <section class="panel realm-map-preview" aria-labelledby="albionMapHeading">
                 <h2 id="albionMapHeading">Albion Region Map</h2>
-                <p class="stat">A map texture from the supplied DAoC client assets, converted for browser display.</p>
+                <p class="stat">Select a marker to inspect a destination. Travel follows your existing zone unlocks.</p>
                 <figure class="realm-map-figure">
-                    <img src="assets/gameplay/maps/albion-regions.png" alt="Map of Albion showing named regions and routes" width="256" height="256" loading="lazy">
-                    <figcaption>Albion regions and routes</figcaption>
+                    <div class="realm-map-interactive" id="interactiveWorldMap">
+                        <img src="assets/gameplay/maps/albion-regions.png" alt="Map of Albion showing named regions and routes" width="256" height="256" loading="lazy">
+                    </div>
+                    <figcaption>Numbered markers identify the Albion regions shown on the map.</figcaption>
                 </figure>
+                <p class="stat" id="mapDestination" role="status"></p>
+                <button type="button" id="mapTravelButton" onclick="travelToMapDestination()" disabled>Travel</button>
+                <button type="button" onclick="showGamePanel('combat');document.getElementById('frontierZonesHeading').scrollIntoView()">Open all frontier zones</button>
             </section>
 
             <section class="panel">

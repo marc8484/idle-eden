@@ -269,11 +269,19 @@ function grantItem(item,sourceTarget){
         player.resources.gems+=salvageYield;
         addLog("Auto-salvaged "+item.name+" for "+salvageYield+" Gem"
             +(salvageYield===1 ? "" : "s")+".");
+        if(["Rare","Epic","Legendary","Artifact"].indexOf(item.rarity)!==-1){
+            announceBattleMoment(item.rarity+" find: "+item.name+" was auto-salvaged for "
+                +salvageYield+" Gems.","character");
+        }
         updateUI();
         saveImportantProgress();
         return;
     }
     player.inventory.push(item);
+    if(item.unique || ["Rare","Epic","Legendary","Artifact"].indexOf(item.rarity)!==-1){
+        announceBattleMoment((item.unique ? "Unique find: " : item.rarity+" find: ")
+            +item.name+" was added to your gear.","character");
+    }
     if(item.rarity==="Artifact"){
         player.statistics.artifactsFound++;
     }

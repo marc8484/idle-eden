@@ -28,6 +28,10 @@ global state, so keep `game.js` last and preserve the script order in
 ### Combat
 - Automated idle combat
 - Active abilities
+- Optional manual strikes deal 40% of normal base power at most once every five seconds; they are unavailable during an arena match
+- Choose one level-unlocked support companion for a small PvE damage, defense, or healing bonus; companions do not affect arena combat
+- Recent rare encounters, notable loot, and objective completions appear as clickable session-only battle moments; rewards are still awarded automatically
+- Select destinations on the Albion region map and travel to unlocked zones; all other zones remain available through the Frontier Codex
 - Frontier enemies
 - Named realm champions
 - Boss encounters

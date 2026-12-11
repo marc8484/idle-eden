@@ -18,6 +18,14 @@ function showGamePanel(panelName){
     if(panelName==="journey") renderJourney();
 }
 
+let battleMoments=[];
+
+function announceBattleMoment(message,panel){
+    battleMoments.unshift({characterId:player.characterId,message:message,panel:panel});
+    battleMoments=battleMoments.slice(0,12);
+    renderBattleMoments();
+}
+
 function updateUI(){
 
     const maxHp=playerMaxHp();
@@ -158,6 +166,9 @@ function updateUI(){
         : "0%";
     document.getElementById("damageReadout").innerText=lastDamageText;
     renderAbilityControls("combat");
+    renderBattleInteractions();
+    renderBattleMoments();
+    renderInteractiveWorldMap();
     renderStatistics();
     renderAchievements();
     renderHeraldArchive();
@@ -379,6 +390,7 @@ function recordDailyObjectiveProgress(type,amount){
         definition.name+" Keepsake";
     addLog("World objective complete: "+definition.name
         +"! +"+xpReward+" XP, +"+goldReward+" Gold, +"+standingReward+" Standing.");
+    announceBattleMoment("World objective complete: "+definition.name+". Rewards awarded.","objectives");
     saveImportantProgress();
     return true;
 }

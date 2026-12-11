@@ -59,6 +59,44 @@ function classAbilityDefenseMultiplier(at){
     return isClassAbilityActive(at) && ability.effect==="guard" ? ability.multiplier : 1;
 }
 
+const companionDefinitions=[
+    {id:"scout",name:"Frontier Scout",level:3,portrait:"ranged",
+        description:"+5% PvE attack damage."},
+    {id:"warden",name:"Realm Warden",level:7,portrait:"fighter",
+        description:"5% less PvE damage taken."},
+    {id:"healer",name:"Traveling Healer",level:12,portrait:"support",
+        description:"Restores 2% maximum HP every 10 seconds in PvE."}
+];
+const activeStrikeCooldownMs=5000;
+
+function activeCompanion(){
+    return companionDefinitions.find(function(companion){
+        return companion.id===player.companionId && player.name
+            && player.level>=companion.level;
+    }) || null;
+}
+
+function selectCompanion(id){
+    const companion=companionDefinitions.find(function(candidate){
+        return candidate.id===id;
+    });
+    const status=document.getElementById("companionStatus");
+    if(!player.name){
+        status.textContent="Create a character before choosing a companion.";
+        return;
+    }
+    if(id!=="" && (!companion || player.level<companion.level)){
+        status.textContent="That companion is not unlocked yet.";
+        return;
+    }
+    player.companionId=id;
+    player.companionHealAt=Date.now();
+    status.textContent=companion ? companion.name+" joined your party." : "Your companion has left the party.";
+    addLog(status.textContent);
+    updateUI();
+    saveGame();
+}
+
 function createTarget(){
 
     const enemyRealms=realms.filter(function(realm){
@@ -105,6 +143,7 @@ function createTarget(){
 
     if(champion){
         addLog("Realm Champion Encounter! "+player.target.name+" appears!");
+        announceBattleMoment("Named enemy: "+player.target.name+" has appeared.","combat");
         publishStreamEvent(
             "champion",
             "Realm Champion Encounter: "+player.target.name+" appears!",
@@ -112,6 +151,7 @@ function createTarget(){
         );
     }else if(player.target.rare){
         addLog("Rare encounter! "+player.target.name+" appears in "+zone.name+".");
+        announceBattleMoment("Rare enemy: "+player.target.name+" has appeared.","bestiary");
     }else{
         addLog("Target acquired: "+player.target.name+", "+player.target.realm+" "+player.target.cls+" in "+player.target.zone+".");
     }
@@ -142,6 +182,7 @@ function createFrontierBoss(){
     };
     addLog("Elite raid boss "+raidBoss.name+" appears from "+raidBoss.location
         +"! It challenges you with "+maxHp.toLocaleString()+" HP.");
+    announceBattleMoment("Elite boss: "+raidBoss.name+" has appeared.","combat");
     publishStreamEvent(
         "boss",
         "Elite raid boss appears: "+raidBoss.name+" at "+raidBoss.location+".",
@@ -155,6 +196,15 @@ function rvrBattle(){
 
     const target=player.target;
     const now=Date.now();
+    const companion=activeCompanion();
+    if(companion && companion.id==="healer" && now-player.companionHealAt>=10000){
+        player.companionHealAt=now;
+        const healing=Math.min(playerMaxHp()-player.hp,Math.max(1,Math.floor(playerMaxHp()*.02)));
+        if(healing>0){
+            player.hp+=healing;
+            addLog(companion.name+" restored "+healing+" HP.");
+        }
+    }
     if(isHealingSupportClass(target.realm,target.cls)
         && now-target.lastHealAt>=rvrMatchTickMs){
         target.lastHealAt=now;
@@ -168,6 +218,7 @@ function rvrBattle(){
     const damage=Math.max(1,Math.floor(
         (playerPower()+Math.random()*6)*classDamageMultiplier(player.realm,player.cls)
             *classAbilityDamageMultiplier(now)
+            *(companion && companion.id==="scout" ? 1.05 : 1)
     ));
     recordDamageDealt(damage);
     target.hp=Math.max(0,target.hp-damage);
@@ -182,6 +233,7 @@ function rvrBattle(){
         const enemyDamage=Math.max(1,Math.floor(
             (4+target.level*1.5+Math.random()*4)*classDamageMultiplier(target.realm,target.cls)
                 *classAbilityDefenseMultiplier(now)
+                *(companion && companion.id==="warden" ? .95 : 1)
         ));
         player.hp=Math.max(0,player.hp-enemyDamage);
         showFloatingDamage("playerDamageLayer",enemyDamage,true);
@@ -195,6 +247,30 @@ function rvrBattle(){
     }
 
     updateUI();
+}
+
+function activeStrike(){
+    const now=Date.now();
+    if(!player.name || !player.target || (player.rvrArena && player.rvrArena.match)
+        || now<player.activeStrikeUntil){
+        return;
+    }
+    player.activeStrikeUntil=now+activeStrikeCooldownMs;
+    const target=player.target;
+    const companion=activeCompanion();
+    const damage=Math.max(1,Math.floor(playerPower()*.4
+        *classDamageMultiplier(player.realm,player.cls)
+        *classAbilityDamageMultiplier(now)
+        *(companion && companion.id==="scout" ? 1.05 : 1)));
+    recordDamageDealt(damage);
+    target.hp=Math.max(0,target.hp-damage);
+    showFloatingDamage("targetDamageLayer",damage,false);
+    lastDamageText="Your strike hit "+target.name+" for "+damage+" damage!";
+    if(target.hp===0){
+        resolvePveKill(target);
+    }
+    updateUI();
+    saveGame();
 }
 
 function processPlayerClassHealing(){
@@ -321,9 +397,11 @@ function useClassAbility(){
         }
         addLog(ability.name+" restored "+healAmount+" HP.");
     }else if(ability.effect==="strike"){
+        const companion=match ? null : activeCompanion();
         const damage=Math.max(1,Math.floor(playerPower()*ability.multiplier
             *classDamageMultiplier(player.realm,player.cls)
-            *classAbilityDamageMultiplier(now)));
+            *classAbilityDamageMultiplier(now)
+            *(companion && companion.id==="scout" ? 1.05 : 1)));
         recordDamageDealt(damage);
         if(match){
             const target=findArenaAbilityTarget(match);
@@ -361,6 +439,9 @@ function useClassAbility(){
         addLog(ability.name+" is active for "+Math.ceil(ability.durationMs/1000)+" seconds.");
     }
 
+    if(!match && ability.effect!=="strike"){
+        animateBattleActor("combatScenePlayer","is-casting");
+    }
     recordJourneyEvent("abilities",1);
     player.abilityState.cooldownUntil=now+ability.cooldownMs;
     updateUI();
