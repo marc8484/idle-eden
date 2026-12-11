@@ -1,6 +1,6 @@
 function showGamePanel(panelName){
 
-    ["combat","rvr","observer","crafting","merchant","character","world","bestiary","exploration","standing","guilds","collections","objectives","journey","statistics","achievements","raids","news","settings"].forEach(function(name){
+    ["combat","rvr","observer","crafting","merchant","character","world","bestiary","exploration","standing","guilds","herald","collections","objectives","journey","statistics","achievements","raids","news","settings"].forEach(function(name){
         const isActive=name===panelName;
         const button=document.getElementById("tab-"+name);
         const panel=document.getElementById("panel-"+name);
@@ -16,6 +16,7 @@ function showGamePanel(panelName){
         markNewsAsRead();
     }
     if(panelName==="journey") renderJourney();
+    if(panelName==="herald") renderHerald();
 }
 
 let battleMoments=[];

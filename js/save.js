@@ -516,6 +516,7 @@ function scheduleCloudSave(){
 function saveImportantProgress(){
     saveGame();
     scheduleCloudSave();
+    publishHeraldEntries(false);
 }
 
 async function initializeCloudSync(user){
@@ -847,6 +848,7 @@ async function initializeFirebase(){
                 cloudSaveTimer=null;
             }
             clearGuildListeners();
+            stopHeraldListener();
             availableGuilds={};
             document.getElementById("guildDirectory").textContent="";
             updateCloudControls();
@@ -855,6 +857,7 @@ async function initializeFirebase(){
                 ? "Signed in as "+(user.email || user.displayName || "Google user")+". Checking cloud backup..."
                 : "Not signed in. Local saves are active; sign in to use cloud backups.");
             if(user){
+                startHeraldListener();
                 initializeCloudSync(user);
                 if(!getGuildDisplayName()){
                     setGuildStatus("Your Google profile needs a display name to use guilds and chat.",true);

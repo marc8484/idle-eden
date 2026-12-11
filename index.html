@@ -3408,6 +3408,10 @@ input:focus,select:focus,button:focus-visible{
     .combat-section{grid-column:1;grid-row:2;}
     .combat-scene{min-height:260px;}
 }
+.herald-table-wrap{overflow-x:auto;}
+.herald-table{width:100%;border-collapse:collapse;}
+.herald-table th,.herald-table td{padding:6px 10px;text-align:left;border-bottom:1px solid rgba(232,228,215,.25);}
+#heraldStatus.is-error{color:#e0a37a;}
 </style>
 </head>
 
@@ -3482,6 +3486,7 @@ input:focus,select:focus,button:focus-visible{
                 <button type="button" id="tab-bestiary" aria-controls="panel-bestiary" onclick="showGamePanel('bestiary')">Bestiary</button>
                 <button type="button" id="tab-exploration" aria-controls="panel-exploration" onclick="showGamePanel('exploration')">Exploration</button>
                 <button type="button" id="tab-guilds" aria-controls="panel-guilds" onclick="showGamePanel('guilds')">Guilds</button>
+                <button type="button" id="tab-herald" aria-controls="panel-herald" onclick="showGamePanel('herald')">Herald</button>
             </div>
         </div>
         <div class="game-tab-group" role="group" aria-label="Records and settings">
@@ -4098,6 +4103,19 @@ input:focus,select:focus,button:focus-visible{
             <p class="stat" id="eliteRaidLog" role="status" aria-live="polite">Prepare your eight-character team to challenge the elite bosses.</p>
         </section>
 
+        <section class="panel tab-panel" id="panel-herald" aria-labelledby="tab-herald" hidden>
+            <h2>Herald</h2>
+            <p class="stat">Every character created in Idle Eden, ranked by level and Mastery. New characters join the Currently Online guild by default.</p>
+            <p class="stat" id="heraldStatus" role="status" aria-live="polite"></p>
+            <p class="stat" id="heraldCount"></p>
+            <div class="herald-table-wrap">
+                <table class="herald-table">
+                    <thead><tr><th>#</th><th>Name</th><th>Realm</th><th>Class</th><th>Level</th><th>Mastery</th><th>Guild</th><th>Account</th></tr></thead>
+                    <tbody id="heraldRows"></tbody>
+                </table>
+            </div>
+        </section>
+
         <section class="panel tab-panel" id="panel-guilds" aria-labelledby="tab-guilds" hidden>
             <h2>Guild Hall</h2>
             <p class="stat">Create or join a guild and chat with its members in real time. The latest 50 messages are shown, and your Google profile name is visible to guild members.</p>
@@ -4345,6 +4363,7 @@ input:focus,select:focus,button:focus-visible{
 <script src="js/standing.js"></script>
 <script src="js/exploration.js"></script>
 <script src="js/guilds.js"></script>
+<script src="js/herald.js"></script>
 <script src="js/crafting.js"></script>
 <script src="js/achievements.js"></script>
 <script src="js/raids.js"></script>

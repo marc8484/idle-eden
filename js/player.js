@@ -512,6 +512,8 @@ function createCharacter(){
     createTarget();
 
     addLog(player.name+" entered "+player.realm+" as a "+player.cls);
+    ensureGuildProgress(defaultGuildId,defaultGuildName);
+    addLog(player.name+" joined the "+defaultGuildName+" guild.");
 
     saveImportantProgress();
     renderCharacterSelect(activeCharacterId);

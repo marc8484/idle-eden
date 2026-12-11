@@ -1,11 +1,24 @@
+const defaultGuildId="currently-online";
+const defaultGuildName="Currently Online";
+
+// Online guild when joined, otherwise the local default guild for any character.
+function currentGuildId(){
+    return activeGuildId || (player.name ? defaultGuildId : "");
+}
+
+function currentGuildName(){
+    const guildId=currentGuildId();
+    if(guildId===defaultGuildId) return defaultGuildName;
+    return availableGuilds[guildId] ? availableGuilds[guildId].name : "Guild";
+}
+
 function renderGuildProgression(){
-    const guildId=activeGuildId || accountProgress.lastGuildId;
-    const guild=activeGuildId ? availableGuilds[activeGuildId] : null;
+    const guildId=currentGuildId() || accountProgress.lastGuildId;
     let progress=accountProgress.guilds[guildId];
-    if(activeGuildId){
-        progress=ensureGuildProgress(activeGuildId,guild ? guild.name : "Guild");
+    if(currentGuildId()){
+        progress=ensureGuildProgress(currentGuildId(),currentGuildName());
     }
-    const joined=Boolean(activeGuildId);
+    const joined=Boolean(currentGuildId());
     const summary=document.getElementById("guildProgressSummary");
     const contributionButton=document.getElementById("guildContributeButton");
     contributionButton.disabled=!joined || !player.name;
@@ -17,7 +30,9 @@ function renderGuildProgression(){
         return;
     }
     summary.textContent=progress.name+" · Guild Level "+progress.level
-        +(joined
+        +(currentGuildId()===defaultGuildId
+            ? " · Default guild for every character on this account."
+        : joined
             ? " · Local to this account; not shared with other guild members."
             : " · Saved guild record for this account; rejoin to contribute.");
     const required=guildLevelRequirement(progress.level);
@@ -122,7 +137,7 @@ function contributeGuildResources(){
     const resource=document.getElementById("guildContributionResource").value;
     const amount=Number(document.getElementById("guildContributionAmount").value);
     const status=document.getElementById("guildContributionStatus");
-    if(!player.name || !activeGuildId){
+    if(!player.name || !currentGuildId()){
         status.textContent="Join a guild and select a character before contributing.";
         return;
     }
@@ -136,11 +151,7 @@ function contributeGuildResources(){
             +" "+resourceLabels[resource]+".";
         return;
     }
-    const guild=availableGuilds[activeGuildId];
-    const progress=ensureGuildProgress(
-        activeGuildId,
-        guild ? guild.name : "Guild"
-    );
+    const progress=ensureGuildProgress(currentGuildId(),currentGuildName());
     player.resources[resource]-=amount;
     recordJourneyEvent("guildContributions",amount);
     progress.contributions[resource]=(progress.contributions[resource] || 0)+amount;
@@ -184,19 +195,16 @@ function activeGuildProgress(){
 }
 
 function addGuildExperience(amount){
-    if(!activeGuildId || !Number.isSafeInteger(amount) || amount<=0){
+    const guildId=currentGuildId();
+    if(!guildId || !Number.isSafeInteger(amount) || amount<=0){
         return;
     }
-    const guild=availableGuilds[activeGuildId];
-    const progress=ensureGuildProgress(
-        activeGuildId,
-        guild ? guild.name : "Guild"
-    );
+    const progress=ensureGuildProgress(guildId,currentGuildName());
     progress.xp+=amount;
     while(progress.level<50 && progress.xp>=guildLevelRequirement(progress.level)){
         progress.xp-=guildLevelRequirement(progress.level);
         progress.level++;
-        const cosmeticKey="guild-banner-"+activeGuildId+"-"+progress.level;
+        const cosmeticKey="guild-banner-"+guildId+"-"+progress.level;
         if(progress.level===3 || progress.level===5 || progress.level===10){
             accountProgress.collections.cosmetics[cosmeticKey]=
                 progress.name+" Banner · Guild Level "+progress.level;
@@ -206,13 +214,10 @@ function addGuildExperience(amount){
 }
 
 function recordGuildActivity(type,amount){
-    if(!activeGuildId){
+    if(!currentGuildId()){
         return;
     }
-    const progress=ensureGuildProgress(
-        activeGuildId,
-        availableGuilds[activeGuildId] ? availableGuilds[activeGuildId].name : "Guild"
-    );
+    const progress=ensureGuildProgress(currentGuildId(),currentGuildName());
     if(type==="kills"){
         progress.kills+=amount;
     }
