@@ -40,7 +40,17 @@ Idle Eden combines idle progression, character development, crafting, boss encou
   - Epic
   - Legendary
   - Artifact
-- Automatic loot generation
+- Procedurally generated names, quality, and appearance variants
+- Named unique finds recorded account-wide
+
+### Account Progression
+- Bestiary records first account/character kills, kill counts, locations, and observed drops
+- Explore landmarks in zones unlocked by your character roster
+- Realm Standing ranks unlock account-wide titles and cosmetics
+- Daily rotating objectives and collection completion
+- Guild levels, achievements, contributions, and small bonuses
+- Account progress is included in local saves and optional cloud backups
+- Guild progression is currently local to the contributing account, not shared with other members
 
 ### Boss Content
 - Frontier Boss: Pilzpower
@@ -90,10 +100,7 @@ GitHub Pages deployment:
 
 ### Planned Features
 
-- Achievements
-- Character Titles
-- Relics
-- Guild System Expansion
+- Shared guild progression across members
 - Live Realm Chat
 - Persistent War Map
 - Twitch / Streamer Mode

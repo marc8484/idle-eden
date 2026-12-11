@@ -3,20 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Idle Eden Prototype</title>
+<title>Idle Eden | Realm Command</title>
 
 <style>
 :root{
     color-scheme:dark;
     --stone:#17211e;
     --stone-deep:#0b100f;
-    --bronze:#665536;
-    --bronze-light:#b69a5e;
-    --gold:#e5cb83;
-    --ivory:#e9e7dc;
-    --text-muted:#a2aaa3;
+    --bronze:#263942;
+    --bronze-light:#7794a0;
+    --gold:#b7cbd3;
+    --ivory:#dce7e9;
+    --text-muted:#9aadb4;
     --jade:#69c7ae;
     --jade-deep:#285d52;
+    --signal:#78c9ec;
+    --signal-dim:#367b8b;
+    --realm-hibernia:#77b985;
+    --realm-midgard:#77a9dd;
+    --realm-albion:#d77d82;
+    --realm-accent:var(--signal);
 }
 
 #panel-combat{
@@ -413,13 +419,13 @@ button:disabled{
     border-radius:5px;
 }
 
-.rvr-realm-hibernia{--realm-color:#72c28f;}
-.rvr-realm-midgard{--realm-color:#70a9de;}
-.rvr-realm-albion{--realm-color:#d9897c;}
+.rvr-realm-hibernia{--realm-color:var(--realm-hibernia);}
+.rvr-realm-midgard{--realm-color:var(--realm-midgard);}
+.rvr-realm-albion{--realm-color:var(--realm-albion);}
 
-.realm-banner-hibernia{--realm-color:#72c28f;}
-.realm-banner-midgard{--realm-color:#70a9de;}
-.realm-banner-albion{--realm-color:#d9897c;}
+.realm-banner-hibernia{--realm-color:var(--realm-hibernia);}
+.realm-banner-midgard{--realm-color:var(--realm-midgard);}
+.realm-banner-albion{--realm-color:var(--realm-albion);}
 
 .realm-banner{
     display:inline-flex;
@@ -605,9 +611,9 @@ h1{
     margin:0;
 }
 
-.enemy-portrait[data-realm="hibernia"]{--portrait-accent:#72c28f;}
-.enemy-portrait[data-realm="midgard"]{--portrait-accent:#70a9de;}
-.enemy-portrait[data-realm="albion"]{--portrait-accent:#d9897c;}
+.enemy-portrait[data-realm="hibernia"]{--portrait-accent:var(--realm-hibernia);}
+.enemy-portrait[data-realm="midgard"]{--portrait-accent:var(--realm-midgard);}
+.enemy-portrait[data-realm="albion"]{--portrait-accent:var(--realm-albion);}
 
 .enemy-portrait-boss{
     --portrait-accent:#e5cb83 !important;
@@ -1775,6 +1781,15 @@ h1{
     gap:10px;
 }
 
+.character-roster-list{
+    grid-template-columns:1fr;
+}
+
+.character-roster-card button{
+    width:100%;
+    margin:2px 0 0;
+}
+
 .statistics-character-card{
     min-width:0;
     padding:12px;
@@ -1926,9 +1941,9 @@ h1{
     border-radius:5px;
 }
 
-.realm-herald-card[data-realm="Hibernia"]{--herald-accent:#66c48b;--herald-bg:rgba(29,111,59,.34)}
-.realm-herald-card[data-realm="Midgard"]{--herald-accent:#7baeea;--herald-bg:rgba(41,81,151,.36)}
-.realm-herald-card[data-realm="Albion"]{--herald-accent:#dfa276;--herald-bg:rgba(143,55,47,.36)}
+.realm-herald-card[data-realm="Hibernia"]{--herald-accent:var(--realm-hibernia);--herald-bg:rgba(29,111,59,.34)}
+.realm-herald-card[data-realm="Midgard"]{--herald-accent:var(--realm-midgard);--herald-bg:rgba(41,81,151,.36)}
+.realm-herald-card[data-realm="Albion"]{--herald-accent:var(--realm-albion);--herald-bg:rgba(143,55,47,.36)}
 
 .realm-herald-title{
     display:flex;
@@ -2599,6 +2614,434 @@ h1{
     .observer-realm-scores{grid-template-columns:1fr}
     .observer-frontier-map{min-height:360px}
 }
+
+body{
+    background-color:#05090c;
+    background-image:
+        linear-gradient(180deg,rgba(4,8,11,.34),rgba(3,7,10,.78)),
+        url("assets/ui/dark-texture.jpg");
+}
+
+.game-header{
+    border-color:rgba(120,201,236,.56);
+    border-radius:3px;
+    background:
+        linear-gradient(90deg,rgba(4,9,13,.96),rgba(4,9,13,.56) 56%,rgba(4,9,13,.84)),
+        url("assets/ui/frontier-header.jpg") center/cover no-repeat;
+    box-shadow:inset 0 0 0 1px rgba(120,201,236,.1),0 8px 24px rgba(0,0,0,.52);
+}
+
+.game-header h1::after{
+    background:linear-gradient(90deg,var(--signal),rgba(105,199,174,.72),transparent);
+    box-shadow:0 0 8px rgba(120,201,236,.28);
+}
+
+.game-brand-copy{
+    display:grid;
+    gap:4px;
+}
+
+.game-title-text{
+    color:#e5f5fa;
+    font-family:Consolas,"Courier New",monospace;
+    font-size:clamp(1rem,2.4vw,1.45rem);
+    letter-spacing:.12em;
+    text-transform:uppercase;
+}
+
+.game-header-kicker,.game-tab-label{
+    color:#8cc9d9;
+    font-family:Consolas,"Courier New",monospace;
+    font-size:.68rem;
+    font-weight:bold;
+    letter-spacing:.13em;
+    text-transform:uppercase;
+}
+
+.panel{
+    border-color:rgba(105,169,186,.42);
+    border-radius:3px;
+    background:linear-gradient(145deg,rgba(13,25,27,.96),rgba(5,11,14,.97));
+    box-shadow:inset 0 0 0 1px rgba(120,201,236,.045),0 10px 28px rgba(0,0,0,.48);
+}
+
+.panel::before{
+    background:linear-gradient(90deg,transparent,rgba(120,201,236,.76),rgba(105,199,174,.48),rgba(120,201,236,.76),transparent);
+}
+
+.panel::after{
+    background:
+        linear-gradient(var(--signal),var(--signal)) left top/18px 1px no-repeat,
+        linear-gradient(var(--signal),var(--signal)) left top/1px 18px no-repeat,
+        linear-gradient(var(--signal),var(--signal)) right top/18px 1px no-repeat,
+        linear-gradient(var(--signal),var(--signal)) right top/1px 18px no-repeat,
+        linear-gradient(var(--signal),var(--signal)) left bottom/18px 1px no-repeat,
+        linear-gradient(var(--signal),var(--signal)) left bottom/1px 18px no-repeat,
+        linear-gradient(var(--signal),var(--signal)) right bottom/18px 1px no-repeat,
+        linear-gradient(var(--signal),var(--signal)) right bottom/1px 18px no-repeat;
+}
+
+h1,h2,h3{
+    font-family:Consolas,"Courier New",monospace;
+    letter-spacing:.035em;
+}
+
+button{
+    color:#071318;
+    font-family:Consolas,"Courier New",monospace;
+    background:linear-gradient(180deg,#a4e3f3,#57a9c8);
+    border-color:#8bd5ec;
+    border-radius:2px;
+    box-shadow:inset 0 1px rgba(255,255,255,.25),0 2px 4px rgba(0,0,0,.45);
+}
+
+button:hover{
+    background:linear-gradient(180deg,#c1f1fb,#70bed9);
+    box-shadow:inset 0 1px rgba(255,255,255,.48),0 3px 12px rgba(120,201,236,.22);
+}
+
+.character-overview{
+    background:linear-gradient(120deg,rgba(7,17,21,.96),rgba(12,27,27,.92));
+    border-color:rgba(105,169,186,.48);
+}
+
+.stat-chip{
+    background:rgba(3,10,14,.74);
+    border-color:rgba(105,169,186,.3);
+}
+
+.game-tabs{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:8px;
+    padding:10px;
+    border:1px solid rgba(105,169,186,.48);
+    border-radius:3px;
+    background:linear-gradient(110deg,rgba(5,13,17,.96),rgba(10,21,24,.94));
+    box-shadow:inset 0 0 0 1px rgba(120,201,236,.045),0 8px 20px rgba(0,0,0,.38);
+}
+
+.game-tab-group{
+    display:grid;
+    align-content:start;
+    gap:6px;
+    min-width:0;
+    padding:2px 7px;
+    border-left:1px solid rgba(105,169,186,.24);
+}
+
+.game-tab-group:first-child{
+    border-left:0;
+}
+
+.game-tab-buttons{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:5px;
+}
+
+.game-tabs button{
+    min-width:0;
+    width:100%;
+    padding:8px 7px;
+    font-size:.75rem;
+    letter-spacing:.025em;
+    text-align:left;
+    color:#b9c9cc;
+    background:linear-gradient(180deg,#17272c,#0b151a);
+    border:1px solid rgba(105,169,186,.3);
+    border-radius:2px;
+    box-shadow:none;
+}
+
+.game-tabs button:hover{
+    color:#effbff;
+    background:linear-gradient(180deg,#203b43,#112329);
+    border-color:rgba(120,201,236,.72);
+    box-shadow:0 0 12px rgba(120,201,236,.12);
+}
+
+.game-tabs button[aria-current="page"]{
+    color:#061319;
+    background:linear-gradient(180deg,#a4e3f3,#57a9c8);
+    border-color:#9ce2f4;
+    box-shadow:inset 0 1px rgba(255,255,255,.35),0 0 14px rgba(120,201,236,.18);
+}
+
+@media(max-width:900px){
+    .game-tabs{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+
+    .game-tab-group:nth-child(odd){
+        border-left:0;
+    }
+}
+
+@media(max-width:700px){
+    .game-tabs{
+        grid-template-columns:1fr;
+        gap:5px;
+    }
+
+    .game-tab-group,.game-tab-group:nth-child(n){
+        padding:7px 2px 2px;
+        border-left:0;
+        border-top:1px solid rgba(105,169,186,.24);
+    }
+
+    .game-tab-group:first-child{
+        padding-top:2px;
+        border-top:0;
+    }
+
+    .game-tabs button{
+        padding:9px 8px;
+        font-size:.78rem;
+    }
+}
+
+body::before{
+    background:
+        radial-gradient(ellipse at 50% 18%,rgba(120,169,221,.07),transparent 18%),
+        radial-gradient(ellipse at 12% 18%,rgba(61,131,97,.18),transparent 38%),
+        radial-gradient(ellipse at 88% 12%,rgba(173,78,88,.08),transparent 34%),
+        radial-gradient(ellipse at 62% 92%,rgba(34,93,76,.16),transparent 42%);
+}
+
+body[data-realm="hibernia"]{--realm-accent:var(--realm-hibernia);}
+body[data-realm="midgard"]{--realm-accent:var(--realm-midgard);}
+body[data-realm="albion"]{--realm-accent:var(--realm-albion);}
+
+h1{
+    color:var(--signal);
+    text-shadow:0 2px 4px #000,0 0 12px rgba(120,201,236,.18);
+}
+
+.panel h2{
+    border-bottom-color:rgba(120,169,188,.34);
+}
+
+.panel:hover{
+    border-color:color-mix(in srgb,var(--realm-accent) 58%,transparent);
+    box-shadow:inset 0 0 0 1px rgba(120,201,236,.06),0 12px 30px rgba(0,0,0,.48),
+        0 0 16px color-mix(in srgb,var(--realm-accent) 8%,transparent);
+}
+
+input,select{
+    border-color:rgba(120,169,188,.42);
+}
+
+input:focus,select:focus,button:focus-visible{
+    outline-color:var(--realm-accent);
+    box-shadow:0 0 12px color-mix(in srgb,var(--realm-accent) 20%,transparent);
+}
+
+.game-tabs button[aria-current="page"]{
+    color:#071318;
+    background:linear-gradient(180deg,color-mix(in srgb,var(--realm-accent) 76%,white),var(--realm-accent));
+    border-color:color-mix(in srgb,var(--realm-accent) 84%,white);
+    box-shadow:inset 0 1px rgba(255,255,255,.32),0 0 12px color-mix(in srgb,var(--realm-accent) 18%,transparent);
+}
+
+.character-overview{
+    border-color:color-mix(in srgb,var(--realm-accent) 36%,transparent);
+}
+
+.stat-chip strong{
+    color:#c2d5db;
+}
+
+.statistics-character-card.is-active{
+    border-color:color-mix(in srgb,var(--realm-accent) 68%,transparent);
+    box-shadow:inset 0 0 16px color-mix(in srgb,var(--realm-accent) 7%,transparent);
+}
+
+.statistics-character-active{
+    color:var(--realm-accent);
+}
+
+.achievement-card.achievement-unlocked{
+    border-color:rgba(119,185,133,.62);
+    box-shadow:inset 0 0 16px rgba(119,185,133,.07);
+}
+
+.achievement-unlocked .achievement-progress-fill{
+    background:linear-gradient(90deg,#4d9564,#82c792);
+}
+
+.rarity-legendary{
+    color:#c6a874;
+    text-shadow:0 0 8px rgba(198,168,116,.22);
+}
+
+.rarity-artifact{
+    color:#cfad77;
+    text-shadow:0 0 6px rgba(198,168,116,.34),0 0 12px rgba(215,125,130,.2);
+}
+
+.news-badge{
+    color:#f3d9dc;
+    background:linear-gradient(145deg,#8b515a,#633941);
+    border:1px solid rgba(215,125,130,.56);
+    box-shadow:0 0 8px rgba(215,125,130,.18);
+}
+
+.zone-current{
+    border-left-color:var(--realm-accent);
+    box-shadow:inset 0 0 14px color-mix(in srgb,var(--realm-accent) 6%,transparent),
+        0 0 8px color-mix(in srgb,var(--realm-accent) 7%,transparent);
+}
+
+.paperdoll-summary{
+    border-top-color:rgba(120,169,188,.34);
+}
+
+.combat-scene{
+    background:
+        radial-gradient(ellipse at 50% 78%,color-mix(in srgb,var(--realm-accent) 10%,transparent),transparent 52%),
+        radial-gradient(ellipse at 50% 10%,rgba(77,119,107,.18),transparent 62%),
+        linear-gradient(180deg,#17262b 0%,#111d22 68%,#090f13 100%);
+    border-color:color-mix(in srgb,var(--realm-accent) 32%,transparent);
+}
+
+.combat-scene::before{
+    background:
+        radial-gradient(ellipse at 50% 100%,color-mix(in srgb,var(--realm-accent) 8%,transparent),transparent 42%),
+        linear-gradient(90deg,transparent 15%,rgba(105,199,174,.05) 50%,transparent 85%);
+}
+
+.combat-scene::after{
+    background:linear-gradient(180deg,#26343a,#080c0f);
+    border-top-color:color-mix(in srgb,var(--realm-accent) 32%,transparent);
+}
+
+.combat-scene-name{
+    color:#c2d5db;
+    border-color:rgba(120,169,188,.32);
+}
+
+.combat-scene-versus{
+    color:var(--realm-accent);
+    text-shadow:0 0 8px color-mix(in srgb,var(--realm-accent) 22%,transparent);
+}
+
+.combat-scene-target[data-realm="hibernia"] .combat-scene-sprite{
+    filter:drop-shadow(0 0 13px color-mix(in srgb,var(--realm-hibernia) 42%,transparent))
+        drop-shadow(0 8px 9px rgba(0,0,0,.7));
+}
+
+.combat-scene-target[data-realm="midgard"] .combat-scene-sprite{
+    filter:drop-shadow(0 0 13px color-mix(in srgb,var(--realm-midgard) 42%,transparent))
+        drop-shadow(0 8px 9px rgba(0,0,0,.7));
+}
+
+.combat-scene-target[data-realm="albion"] .combat-scene-sprite{
+    filter:drop-shadow(0 0 13px color-mix(in srgb,var(--realm-albion) 42%,transparent))
+        drop-shadow(0 8px 9px rgba(0,0,0,.7));
+}
+
+.combat-scene-target-boss .combat-scene-sprite{
+    filter:drop-shadow(0 0 16px color-mix(in srgb,var(--realm-accent) 44%,transparent))
+        drop-shadow(0 8px 9px rgba(0,0,0,.7)) !important;
+}
+
+@keyframes artifact-glow{
+    from{filter:brightness(.98);text-shadow:0 0 5px rgba(198,168,116,.28),0 0 10px rgba(215,125,130,.16);}
+    to{filter:brightness(1.05);text-shadow:0 0 8px rgba(198,168,116,.42),0 0 14px rgba(215,125,130,.24);}
+}
+
+.versus,.damage-readout{
+    color:var(--realm-accent);
+    text-shadow:0 0 8px color-mix(in srgb,var(--realm-accent) 24%,transparent);
+}
+
+.floating-damage{
+    color:#c6d7dc;
+    text-shadow:0 2px 3px #090b08,0 0 10px rgba(170,200,210,.38);
+}
+
+.doll-head{
+    background:radial-gradient(circle at 38% 30%,#acbac0 0%,#697c83 44%,#34434a 76%);
+}
+
+.doll-body{
+    background:linear-gradient(145deg,#748992,#364a53 55%,#17252b);
+}
+
+.meta-progress-summary,.standing-summary,.objective-heading{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:wrap;
+    margin:10px 0;
+}
+
+.meta-progress-track{
+    width:100%;
+    height:12px;
+    overflow:hidden;
+    border:1px solid rgba(120,169,188,.34);
+    border-radius:999px;
+    background:rgba(5,12,16,.72);
+}
+
+.meta-progress-fill{
+    width:0;
+    height:100%;
+    border-radius:inherit;
+    background:linear-gradient(90deg,color-mix(in srgb,var(--realm-accent) 70%,#607581),var(--realm-accent));
+    transition:width .25s ease;
+}
+
+.standing-ranks,.exploration-location-list,.collection-progress-list,
+.collection-unlock-list,.guild-achievement-list,.discovered-bestiary-list{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    gap:10px;
+    margin-top:14px;
+}
+
+.standing-rank-card,.exploration-location,.collection-progress-card,
+.discovered-bestiary-entry,.guild-achievement,.collection-unlock{
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+    padding:12px;
+    border:1px solid rgba(120,169,188,.24);
+    border-radius:8px;
+    background:rgba(9,17,21,.58);
+}
+
+.standing-rank-card.is-earned,.guild-achievement.is-earned{
+    border-color:color-mix(in srgb,var(--realm-accent) 52%,transparent);
+    background:color-mix(in srgb,var(--realm-accent) 8%,rgba(9,17,21,.7));
+}
+
+.collection-progress-card .meta-progress-track{
+    margin-top:4px;
+}
+
+.objective-card{
+    max-width:760px;
+}
+
+.guild-contribution-controls{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:9px;
+    margin-top:12px;
+}
+
+.guild-contribution-controls input{
+    width:100px;
+}
+
+.collection-unlock{
+    min-width:0;
+}
 </style>
 </head>
 
@@ -2606,7 +3049,13 @@ h1{
 
 <div class="game-layout">
     <header class="game-header">
-        <h1><img class="game-logo" src="assets/ui/frontiers-logo.jpg" alt="Dark Age of Camelot: Frontiers"><span class="game-title-text">Idle Eden</span></h1>
+        <h1>
+            <img class="game-logo" src="assets/ui/frontiers-logo.jpg" alt="Dark Age of Camelot: Frontiers">
+            <span class="game-brand-copy">
+                <span class="game-title-text">Idle Eden</span>
+                <span class="game-header-kicker">Realm Network // Frontier Access</span>
+            </span>
+        </h1>
         <div class="character-selector header-character-selector">
             <label class="visually-hidden" for="characterSelect">Saved characters</label>
             <select id="characterSelect" aria-label="Saved characters">
@@ -2636,21 +3085,46 @@ h1{
     </section>
 
     <nav class="game-tabs" aria-label="Game sections">
-        <button type="button" id="tab-combat" aria-controls="panel-combat" aria-current="page" onclick="showGamePanel('combat')">Combat</button>
-        <button type="button" id="tab-rvr" aria-controls="panel-rvr" onclick="showGamePanel('rvr')">RvR</button>
-        <button type="button" id="tab-observer" aria-controls="panel-observer" onclick="showGamePanel('observer')">War Room</button>
-        <button type="button" id="tab-crafting" aria-controls="panel-crafting" onclick="showGamePanel('crafting')">Crafting</button>
-        <button type="button" id="tab-merchant" aria-controls="panel-merchant" onclick="showGamePanel('merchant')">Gem Merchant</button>
-        <button type="button" id="tab-character" aria-controls="panel-character" onclick="showGamePanel('character')">Character</button>
-        <button type="button" id="tab-world" aria-controls="panel-world" onclick="showGamePanel('world')">World</button>
-        <button type="button" id="tab-guilds" aria-controls="panel-guilds" onclick="showGamePanel('guilds')">Guilds</button>
-        <button type="button" id="tab-statistics" aria-controls="panel-statistics" onclick="showGamePanel('statistics')">Statistics</button>
-        <button type="button" id="tab-achievements" aria-controls="panel-achievements" onclick="showGamePanel('achievements')">Achievements</button>
-        <button type="button" id="tab-raids" aria-controls="panel-raids" onclick="showGamePanel('raids')">Elite Raids</button>
-        <button type="button" id="tab-news" aria-controls="panel-news" onclick="showGamePanel('news')" aria-label="News, 1 unread announcement">
-            News <span class="news-badge" id="newsBadge" aria-hidden="true">1</span>
-        </button>
-        <button type="button" id="tab-settings" aria-controls="panel-settings" onclick="showGamePanel('settings')">Settings</button>
+        <div class="game-tab-group" role="group" aria-label="Field operations">
+            <span class="game-tab-label">01 // Field Operations</span>
+            <div class="game-tab-buttons">
+                <button type="button" id="tab-combat" aria-controls="panel-combat" aria-current="page" onclick="showGamePanel('combat')">Combat</button>
+                <button type="button" id="tab-rvr" aria-controls="panel-rvr" onclick="showGamePanel('rvr')">RvR</button>
+                <button type="button" id="tab-observer" aria-controls="panel-observer" onclick="showGamePanel('observer')">War Room</button>
+                <button type="button" id="tab-objectives" aria-controls="panel-objectives" onclick="showGamePanel('objectives')">Objectives</button>
+            </div>
+        </div>
+        <div class="game-tab-group" role="group" aria-label="Character progression">
+            <span class="game-tab-label">02 // Progression</span>
+            <div class="game-tab-buttons">
+                <button type="button" id="tab-crafting" aria-controls="panel-crafting" onclick="showGamePanel('crafting')">Crafting</button>
+                <button type="button" id="tab-merchant" aria-controls="panel-merchant" onclick="showGamePanel('merchant')">Gem Merchant</button>
+                <button type="button" id="tab-character" aria-controls="panel-character" onclick="showGamePanel('character')">Character</button>
+                <button type="button" id="tab-standing" aria-controls="panel-standing" onclick="showGamePanel('standing')">Standing</button>
+            </div>
+        </div>
+        <div class="game-tab-group" role="group" aria-label="World and community">
+            <span class="game-tab-label">03 // Frontier</span>
+            <div class="game-tab-buttons">
+                <button type="button" id="tab-world" aria-controls="panel-world" onclick="showGamePanel('world')">World</button>
+                <button type="button" id="tab-bestiary" aria-controls="panel-bestiary" onclick="showGamePanel('bestiary')">Bestiary</button>
+                <button type="button" id="tab-exploration" aria-controls="panel-exploration" onclick="showGamePanel('exploration')">Exploration</button>
+                <button type="button" id="tab-guilds" aria-controls="panel-guilds" onclick="showGamePanel('guilds')">Guilds</button>
+            </div>
+        </div>
+        <div class="game-tab-group" role="group" aria-label="Records and settings">
+            <span class="game-tab-label">04 // Chronicle</span>
+            <div class="game-tab-buttons">
+                <button type="button" id="tab-collections" aria-controls="panel-collections" onclick="showGamePanel('collections')">Collections</button>
+                <button type="button" id="tab-statistics" aria-controls="panel-statistics" onclick="showGamePanel('statistics')">Statistics</button>
+                <button type="button" id="tab-achievements" aria-controls="panel-achievements" onclick="showGamePanel('achievements')">Achievements</button>
+                <button type="button" id="tab-raids" aria-controls="panel-raids" onclick="showGamePanel('raids')">Elite Raids</button>
+                <button type="button" id="tab-news" aria-controls="panel-news" onclick="showGamePanel('news')" aria-label="News, 1 unread announcement">
+                    News <span class="news-badge" id="newsBadge" aria-hidden="true">1</span>
+                </button>
+                <button type="button" id="tab-settings" aria-controls="panel-settings" onclick="showGamePanel('settings')">Settings</button>
+            </div>
+        </div>
     </nav>
 
     <main class="game-content">
@@ -2887,6 +3361,11 @@ h1{
                         <button type="button" onclick="createCharacter()">Create New Character</button>
                     </div>
                 </section>
+                <section class="panel" aria-labelledby="characterRosterHeading">
+                    <h2 id="characterRosterHeading">Saved Characters</h2>
+                    <p class="stat" id="characterRosterSummary">No saved characters yet.</p>
+                    <div class="statistics-character-list character-roster-list" id="characterRosterList" role="list"></div>
+                </section>
                 <section class="panel">
                     <h2>Cloud Save</h2>
                     <p class="stat" id="cloudStatus" role="status" aria-live="polite">
@@ -3089,6 +3568,90 @@ h1{
             </section>
         </section>
 
+        <section class="panel tab-panel" id="panel-objectives" aria-labelledby="tab-objectives" hidden>
+            <h2>Rotating World Objective</h2>
+            <p class="stat">A new realm-wide task rotates daily. Completing it grants Gold, XP, Standing, and collection progress.</p>
+            <article class="panel objective-card">
+                <div class="objective-heading">
+                    <h3 id="dailyObjectiveName">Loading objective...</h3>
+                    <strong id="dailyObjectiveCycle">Daily cycle</strong>
+                </div>
+                <p class="stat" id="dailyObjectiveDescription"></p>
+                <div class="meta-progress-track" role="progressbar" id="dailyObjectiveProgressBar" aria-label="Daily objective progress" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0">
+                    <div class="meta-progress-fill" id="dailyObjectiveProgress"></div>
+                </div>
+                <p class="stat" id="dailyObjectiveStatus" role="status" aria-live="polite"></p>
+                <p class="stat" id="dailyObjectiveRewards"></p>
+            </article>
+        </section>
+
+        <section class="panel tab-panel" id="panel-standing" aria-labelledby="tab-standing" hidden>
+            <h2>Realm Standing</h2>
+            <p class="stat">Earn reputation for your character's realm through frontier participation. Standing unlocks account-wide cosmetics, titles, and modest bonuses.</p>
+            <div class="standing-summary">
+                <strong id="standingRank">Rank I</strong>
+                <span id="standingPoints">0 Standing</span>
+            </div>
+            <div class="meta-progress-track" role="progressbar" id="standingProgressBar" aria-label="Progress to next Realm Standing rank" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0">
+                <div class="meta-progress-fill" id="standingProgress"></div>
+            </div>
+            <p class="stat" id="standingProgressText"></p>
+            <p class="stat" id="standingRewardSummary"></p>
+            <div class="standing-ranks" id="standingRanks"></div>
+        </section>
+
+        <section class="panel tab-panel" id="panel-exploration" aria-labelledby="tab-exploration" hidden>
+            <h2>Frontier Exploration</h2>
+            <p class="stat">Find landmarks across every unlocked zone. Discoveries are account-wide and grant exploration XP, Standing, and small permanent bonuses.</p>
+            <div class="meta-progress-summary">
+                <strong id="explorationCount">0 / 0 locations</strong>
+                <span id="explorationBonusSummary"></span>
+            </div>
+            <div class="meta-progress-track" role="progressbar" id="explorationProgressBar" aria-label="Account exploration progress" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0">
+                <div class="meta-progress-fill" id="explorationProgress"></div>
+            </div>
+            <p class="stat" id="explorationRankText">Exploration Rank I · 0 / 100 XP</p>
+            <div class="meta-progress-track" role="progressbar" id="explorationRankProgressBar" aria-label="Exploration rank progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="meta-progress-fill" id="explorationRankProgress"></div>
+            </div>
+            <label for="explorationZoneSelect">Explore an unlocked zone</label>
+            <select id="explorationZoneSelect" aria-label="Zone to explore" onchange="renderExploration()"></select>
+            <p class="stat" id="explorationStatus" role="status" aria-live="polite"></p>
+            <div class="exploration-location-list" id="explorationLocationList" role="list"></div>
+        </section>
+
+        <section class="panel tab-panel" id="panel-collections" aria-labelledby="tab-collections" hidden>
+            <h2>Account Collections</h2>
+            <p class="stat">Collections and unlocks are shared by all characters on this account.</p>
+            <div class="collection-progress-list">
+                <article class="collection-progress-card">
+                    <strong>Bestiary</strong>
+                    <span id="collectionBestiaryCount">0 / 0</span>
+                    <div class="meta-progress-track" role="progressbar" id="collectionBestiaryBar" aria-label="Bestiary collection progress" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><div class="meta-progress-fill" id="collectionBestiaryProgress"></div></div>
+                </article>
+                <article class="collection-progress-card">
+                    <strong>Exploration</strong>
+                    <span id="collectionExplorationCount">0 / 0</span>
+                    <div class="meta-progress-track" role="progressbar" id="collectionExplorationBar" aria-label="Exploration collection progress" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><div class="meta-progress-fill" id="collectionExplorationProgress"></div></div>
+                </article>
+                <article class="collection-progress-card">
+                    <strong>Unique Finds</strong>
+                    <span id="collectionUniqueCount">0 items</span>
+                    <div class="meta-progress-track" role="progressbar" id="collectionUniqueBar" aria-label="Unique item collection progress" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><div class="meta-progress-fill" id="collectionUniqueProgress"></div></div>
+                </article>
+                <article class="collection-progress-card">
+                    <strong>Frontier Routes</strong>
+                    <span id="collectionZoneCount">0 / 0 zones</span>
+                    <div class="meta-progress-track" role="progressbar" id="collectionZoneBar" aria-label="Zone completion progress" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><div class="meta-progress-fill" id="collectionZoneProgress"></div></div>
+                </article>
+            </div>
+            <section class="panel">
+                <h3>Titles &amp; Cosmetics</h3>
+                <p class="stat" id="collectionUnlockSummary">No account unlocks yet.</p>
+                <div class="collection-unlock-list" id="collectionUnlockList" role="list"></div>
+            </section>
+        </section>
+
         <section class="panel tab-panel" id="panel-raids" aria-labelledby="tab-raids" hidden>
             <div class="elite-raid-heading">
                 <div>
@@ -3117,6 +3680,29 @@ h1{
             <h2>Guild Hall</h2>
             <p class="stat">Create or join a guild and chat with its members in real time. The latest 50 messages are shown, and your Google profile name is visible to guild members.</p>
             <p class="stat" id="guildStatus" role="status" aria-live="polite">Sign in with Google to use guilds and chat.</p>
+            <section class="panel guild-progression-panel" aria-labelledby="guildProgressHeading">
+                <h3 id="guildProgressHeading">Guild Progression</h3>
+                <p class="stat" id="guildProgressSummary">Join a guild to start contributing to its local progression.</p>
+                <div class="meta-progress-track" role="progressbar" id="guildProgressBar" aria-label="Guild level progress" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0">
+                    <div class="meta-progress-fill" id="guildProgress"></div>
+                </div>
+                <p class="stat" id="guildProgressText"></p>
+                <div class="guild-contribution-controls">
+                    <label for="guildContributionResource">Contribute</label>
+                    <select id="guildContributionResource" aria-label="Resource to contribute">
+                        <option value="ore">Ore</option>
+                        <option value="herbs">Herbs</option>
+                        <option value="wood">Wood</option>
+                        <option value="gems">Gems</option>
+                        <option value="potions">Healing Potions</option>
+                    </select>
+                    <label for="guildContributionAmount">Amount</label>
+                    <input id="guildContributionAmount" type="number" min="1" max="1000" value="1">
+                    <button type="button" id="guildContributeButton" onclick="contributeGuildResources()" disabled>Donate Resources</button>
+                </div>
+                <p class="stat" id="guildContributionStatus" role="status" aria-live="polite"></p>
+                <div class="guild-achievement-list" id="guildAchievementList" role="list"></div>
+            </section>
             <div id="guildSignInPrompt">
                 <button type="button" id="guildSignInButton" onclick="signInWithGoogle()" disabled>Sign in with Google</button>
             </div>
@@ -3163,6 +3749,8 @@ h1{
             <h3>What You Can Work Toward</h3>
             <ul class="news-highlights">
                 <li>Progress through 446 frontier zones. Reach level 1,000, then earn Mastery ranks to unlock the remaining zones.</li>
+                <li>Advance beyond levels with account-wide Bestiary and Exploration collections, daily World Objectives, Realm Standing, and unique item finds.</li>
+                <li>Guild levels, achievements, resource contributions, and bonuses are currently saved locally to your account; they are not yet shared with other guild members.</li>
                 <li>Build a team of eight level-capped characters, gear every slot in Epic items, and challenge the five endgame elite bosses. Defeating them all earns the game's ultimate achievement.</li>
                 <li>Your progress saves locally automatically. Google sign-in in the Character tab provides optional cloud backups.</li>
             </ul>
@@ -3293,8 +3881,18 @@ h1{
             </section>
         </section>
 
-        <section class="panel bestiary-panel" id="bestiaryPanel" hidden aria-labelledby="bestiaryTitle">
-            <h2 id="bestiaryTitle">Bestiary &amp; Hunt Board</h2>
+        <section class="panel tab-panel bestiary-panel" id="panel-bestiary" hidden aria-labelledby="bestiaryHeading">
+            <h2 id="bestiaryHeading">Bestiary</h2>
+            <p class="stat">First character and account kills unlock entries. Track creature locations, your kill count, and discovered drops.</p>
+            <div class="meta-progress-summary">
+                <strong id="bestiaryCollectionCount">0 / 0 creatures</strong>
+                <span id="bestiaryFirstKillSummary"></span>
+            </div>
+            <div class="meta-progress-track" role="progressbar" id="bestiaryCollectionBar" aria-label="Bestiary completion" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0">
+                <div class="meta-progress-fill" id="bestiaryCollectionProgress"></div>
+            </div>
+            <div class="discovered-bestiary-list" id="discoveredBestiaryList" role="list"></div>
+            <h3>Hunt Board</h3>
             <p class="stat">Choose an opposing realm and foe to keep your auto-battles focused. Your hunt order is saved with this character.</p>
             <div class="bestiary-controls">
                 <span class="stat" id="huntStatus" role="status" aria-live="polite">Create a character to browse the bestiary.</span>
@@ -3526,7 +4124,7 @@ function markNewsAsRead(){
 
 function showGamePanel(panelName){
 
-    ["combat","rvr","observer","crafting","merchant","character","world","guilds","statistics","achievements","raids","news","settings"].forEach(function(name){
+    ["combat","rvr","observer","crafting","merchant","character","world","bestiary","exploration","standing","guilds","collections","objectives","statistics","achievements","raids","news","settings"].forEach(function(name){
         const isActive=name===panelName;
         const button=document.getElementById("tab-"+name);
         const panel=document.getElementById("panel-"+name);
@@ -3538,7 +4136,6 @@ function showGamePanel(panelName){
             button.removeAttribute("aria-current");
         }
     });
-    document.getElementById("bestiaryPanel").hidden=panelName!=="world";
     if(panelName==="news"){
         markNewsAsRead();
     }
@@ -3638,6 +4235,7 @@ let player=createDefaultPlayer();
 let characterRoster=[];
 let activeCharacterId="";
 let characterIdSequence=1;
+let characterRosterRenderKey="";
 let firebaseAuth=null;
 let firebaseDatabase=null;
 let firebaseModules=null;
@@ -3673,6 +4271,63 @@ document.addEventListener("visibilitychange",function(){
 const enemyNames=["Pilzpower","Boogie","Yates","Prack","Sylence"];
 const enemyClasses=["Berserker","Hero","Mercenary","Healer","Chanter"];
 const realms=["Hibernia","Midgard","Albion"];
+const realmStandingRanks=[
+    {name:"I",points:0},
+    {name:"II",points:50},
+    {name:"III",points:125},
+    {name:"IV",points:225},
+    {name:"V",points:350},
+    {name:"VI",points:500},
+    {name:"VII",points:700},
+    {name:"VIII",points:950},
+    {name:"IX",points:1250},
+    {name:"X",points:1600}
+];
+const explorationLandmarks=[
+    {id:"waystone",name:"Frontier Waystone",description:"A weathered marker on an old realm road."},
+    {id:"shrine",name:"Forgotten Shrine",description:"A quiet shrine kept safe from the frontier wars."},
+    {id:"lookout",name:"Overlook",description:"A high vantage point above the surrounding lands."}
+];
+const dailyObjectiveDefinitions=[
+    {id:"frontier-hunt",type:"kills",goal:5,name:"Frontier Patrol",description:"Defeat five enemies anywhere in the frontier.",rewards:"50 XP · 40 Gold · 15 Standing"},
+    {id:"charted-ground",type:"exploration",goal:2,name:"Chart New Ground",description:"Discover two landmarks in unlocked zones.",rewards:"50 XP · 40 Gold · 15 Standing"},
+    {id:"crafting-order",type:"craft",goal:1,name:"Supply the Realm",description:"Complete one crafting recipe.",rewards:"50 XP · 40 Gold · 15 Standing"},
+    {id:"champion-hunt",type:"boss",goal:1,name:"Champion's Bounty",description:"Defeat a champion or frontier boss.",rewards:"75 XP · 60 Gold · 20 Standing"}
+];
+const accountProgressVersion=3;
+
+function createDefaultAccountProgress(){
+    const pointsByRealm={};
+    realms.forEach(function(realm){
+        pointsByRealm[realm]=0;
+    });
+    return {
+        version:accountProgressVersion,
+        bestiary:{records:Object.create(null)},
+        exploration:{
+            locations:Object.create(null),
+            completedZones:Object.create(null),
+            zoneQuestCompletions:Object.create(null),
+            rank:1,
+            xp:0
+        },
+        standing:{pointsByRealm:pointsByRealm},
+        dailyObjective:{date:"",id:"",progress:0,completed:false},
+        collections:{
+            uniqueItems:Object.create(null),
+            titles:Object.create(null),
+            cosmetics:Object.create(null)
+        },
+        guilds:Object.create(null),
+        bonusRemainders:{xp:0,gold:0},
+        lastGuildId:""
+    };
+}
+
+let accountProgress=createDefaultAccountProgress();
+let bestiaryCollectionRenderKey="";
+let bestiaryDataRevision=0;
+let explorationDataRevision=0;
 const realmVisuals={
     Hibernia:{emblem:"🍀"},
     Midgard:{emblem:"🐺"},
@@ -4403,6 +5058,193 @@ function normalizeLifetimeCount(value,fallback){
     return Number.isFinite(value) && value>=0 ? Math.floor(value) : fallback;
 }
 
+function explorationXpRequirement(rank){
+    return 50+rank*50;
+}
+
+function normalizeAccountProgress(saved){
+    const normalized=createDefaultAccountProgress();
+    if(!saved || typeof saved!=="object" || Array.isArray(saved)){
+        return normalized;
+    }
+
+    const standing=saved.standing && typeof saved.standing==="object"
+        ? saved.standing.pointsByRealm
+        : null;
+    if(standing && typeof standing==="object" && !Array.isArray(standing)){
+        realms.forEach(function(realm){
+            normalized.standing.pointsByRealm[realm]=normalizeLifetimeCount(standing[realm],0);
+        });
+    }
+
+    const bestiary=saved.bestiary && typeof saved.bestiary==="object"
+        ? saved.bestiary.records
+        : null;
+    if(bestiary && typeof bestiary==="object" && !Array.isArray(bestiary)){
+        Object.keys(bestiary).slice(0,10000).forEach(function(key){
+            const record=bestiary[key];
+            if(!record || typeof record!=="object" || Array.isArray(record)
+                || typeof record.name!=="string"){
+                return;
+            }
+            const characters=Object.create(null);
+            if(record.characters && typeof record.characters==="object"
+                && !Array.isArray(record.characters)){
+                Object.keys(record.characters).slice(0,200).forEach(function(id){
+                    const savedCharacter=record.characters[id];
+                    if(savedCharacter && typeof savedCharacter==="object"){
+                        characters[id]={
+                            kills:normalizeLifetimeCount(savedCharacter.kills,0),
+                            firstKillAt:normalizeLifetimeCount(savedCharacter.firstKillAt,0)
+                        };
+                    }
+                });
+            }
+            normalized.bestiary.records[key]={
+                name:record.name.slice(0,100),
+                realm:realms.indexOf(record.realm)!==-1 ? record.realm : "Neutral",
+                cls:typeof record.cls==="string" ? record.cls.slice(0,80) : "Unknown",
+                zoneId:Number.isSafeInteger(record.zoneId) && record.zoneId>=0
+                    ? record.zoneId
+                    : 0,
+                location:typeof record.location==="string" ? record.location.slice(0,120) : "Unknown",
+                totalKills:normalizeLifetimeCount(record.totalKills,0),
+                firstAccountAt:normalizeLifetimeCount(record.firstAccountAt,0),
+                firstCharacterId:typeof record.firstCharacterId==="string"
+                    ? record.firstCharacterId.slice(0,100)
+                    : "",
+                characters:characters,
+                drops:Array.isArray(record.drops)
+                    ? record.drops.filter(function(drop){ return typeof drop==="string"; })
+                        .slice(0,6).map(function(drop){ return drop.slice(0,100); })
+                    : []
+            };
+        });
+    }
+
+    const exploration=saved.exploration && typeof saved.exploration==="object"
+        ? saved.exploration
+        : {};
+    normalized.exploration.rank=Math.max(
+        1,
+        Math.min(50,normalizeLifetimeCount(exploration.rank,1))
+    );
+    normalized.exploration.xp=normalizeLifetimeCount(exploration.xp,0);
+    while(normalized.exploration.rank<50
+        && normalized.exploration.xp>=explorationXpRequirement(normalized.exploration.rank)){
+        normalized.exploration.xp-=explorationXpRequirement(normalized.exploration.rank);
+        normalized.exploration.rank++;
+    }
+    if(normalized.exploration.rank>=50){
+        normalized.exploration.xp=Math.min(
+            normalized.exploration.xp,
+            explorationXpRequirement(50)-1
+        );
+    }
+    const locations=exploration.locations;
+    if(locations && typeof locations==="object" && !Array.isArray(locations)){
+        Object.keys(locations).forEach(function(key){
+            if(locations[key]===true && /^\d+:[a-z0-9-]+$/.test(key)){
+                normalized.exploration.locations[key]=true;
+            }
+        });
+    }
+    const completedZones=exploration.completedZones;
+    if(completedZones && typeof completedZones==="object" && !Array.isArray(completedZones)){
+        Object.keys(completedZones).forEach(function(key){
+            if(completedZones[key]===true && /^\d+$/.test(key)){
+                normalized.exploration.completedZones[key]=true;
+            }
+        });
+    }
+    const zoneQuestCompletions=exploration.zoneQuestCompletions;
+    if(zoneQuestCompletions && typeof zoneQuestCompletions==="object"
+        && !Array.isArray(zoneQuestCompletions)){
+        Object.keys(zoneQuestCompletions).forEach(function(key){
+            if(zoneQuestCompletions[key]===true && /^\d+$/.test(key)){
+                normalized.exploration.zoneQuestCompletions[key]=true;
+            }
+        });
+    }else if(saved.version===1 && completedZones && typeof completedZones==="object"){
+        Object.keys(completedZones).forEach(function(key){
+            if(completedZones[key]===true && /^\d+$/.test(key)){
+                normalized.exploration.zoneQuestCompletions[key]=true;
+            }
+        });
+        normalized.exploration.completedZones=Object.create(null);
+    }
+
+    const collections=saved.collections && typeof saved.collections==="object"
+        ? saved.collections
+        : {};
+    ["uniqueItems","titles","cosmetics"].forEach(function(collectionName){
+        const collection=collections[collectionName];
+        if(collection && typeof collection==="object" && !Array.isArray(collection)){
+            Object.keys(collection).slice(0,1000).forEach(function(key){
+                if(collection[key]===true || typeof collection[key]==="string"){
+                    normalized.collections[collectionName][key.slice(0,160)]=
+                        typeof collection[key]==="string" ? collection[key].slice(0,120) : true;
+                }
+            });
+        }
+    });
+
+    const objective=saved.dailyObjective;
+    if(objective && typeof objective==="object"){
+        const definition=dailyObjectiveDefinitions.find(function(entry){
+            return entry.id===objective.id;
+        });
+        if(definition && typeof objective.date==="string"
+            && /^\d{4}-\d{2}-\d{2}$/.test(objective.date)){
+            normalized.dailyObjective={
+                date:objective.date,
+                id:definition.id,
+                progress:Math.min(definition.goal,normalizeLifetimeCount(objective.progress,0)),
+                completed:objective.completed===true
+            };
+        }
+    }
+
+    const guilds=saved.guilds;
+    if(guilds && typeof guilds==="object" && !Array.isArray(guilds)){
+        Object.keys(guilds).slice(0,100).forEach(function(id){
+            const guild=guilds[id];
+            if(!guild || typeof guild!=="object" || Array.isArray(guild)){
+                return;
+            }
+            const contributions=Object.create(null);
+            ["ore","herbs","wood","gems","potions"].forEach(function(resource){
+                contributions[resource]=normalizeLifetimeCount(
+                    guild.contributions && guild.contributions[resource],
+                    0
+                );
+            });
+            normalized.guilds[id]={
+                name:typeof guild.name==="string" ? guild.name.slice(0,80) : "Guild",
+                level:Math.max(1,Math.min(50,normalizeLifetimeCount(guild.level,1))),
+                xp:normalizeLifetimeCount(guild.xp,0),
+                kills:normalizeLifetimeCount(guild.kills,0),
+                contributions:contributions
+            };
+        });
+    }
+    normalized.lastGuildId=typeof saved.lastGuildId==="string"
+        ? saved.lastGuildId.slice(0,120)
+        : "";
+    const savedRemainders=saved.bonusRemainders;
+    if(savedRemainders && typeof savedRemainders==="object"
+        && !Array.isArray(savedRemainders)){
+        ["xp","gold"].forEach(function(type){
+            const remainder=savedRemainders[type];
+            normalized.bonusRemainders[type]=Number.isFinite(remainder)
+                && remainder>=0 && remainder<1 ? remainder : 0;
+        });
+    }
+    bestiaryDataRevision++;
+    explorationDataRevision++;
+    return normalized;
+}
+
 function validArenaTimestamp(value){
     return Number.isSafeInteger(value) && value>=0 ? value : 0;
 }
@@ -4696,7 +5538,14 @@ function normalizePlayer(savedPlayer){
                     slot:offer.item.slot,
                     rarity:offer.item.rarity,
                     power:Math.max(0,Math.floor(offer.item.power)),
-                    hp:Math.max(0,Math.floor(offer.item.hp))
+                    hp:Math.max(0,Math.floor(offer.item.hp)),
+                    quality:Number.isSafeInteger(offer.item.quality)
+                        ? Math.max(50,Math.min(150,offer.item.quality))
+                        : 100,
+                    appearance:typeof offer.item.appearance==="string"
+                        ? offer.item.appearance.slice(0,40)
+                        : "Classic",
+                    unique:offer.item.unique===true
                 },
                 cost:offer.cost,
                 sold:offer.sold===true
@@ -4805,6 +5654,84 @@ function renderCharacterSelect(selectedId){
     select.value=selectedId || activeCharacterId;
 }
 
+function renderCharacterRoster(){
+    const characters=characterRoster.map(function(character){
+        return character.characterId===player.characterId ? player : character;
+    });
+    if(player.characterId && !characters.some(function(character){
+        return character.characterId===player.characterId;
+    })){
+        characters.push(player);
+    }
+
+    const savedCharacters=characters.filter(function(character){
+        return character && (character.name || character.characterId);
+    });
+    const list=document.getElementById("characterRosterList");
+    const summary=document.getElementById("characterRosterSummary");
+    const renderKey=JSON.stringify([
+        player.characterId,
+        savedCharacters.map(function(character){
+            return [
+                character.characterId,
+                character.name,
+                character.realm,
+                character.cls,
+                character.level,
+                getRealmRank(character)
+            ];
+        })
+    ]);
+
+    summary.textContent=savedCharacters.length
+        ? savedCharacters.length+" saved character"+(savedCharacters.length===1 ? "" : "s")
+            +" in your local roster."
+        : "No saved characters yet.";
+    if(renderKey===characterRosterRenderKey){
+        return;
+    }
+    characterRosterRenderKey=renderKey;
+    list.textContent="";
+
+    savedCharacters.forEach(function(character){
+        const isActive=character.characterId===player.characterId;
+        const card=document.createElement("article");
+        card.className="statistics-character-card character-roster-card"
+            +(isActive ? " is-active" : "");
+        card.setAttribute("role","listitem");
+
+        const heading=document.createElement("h3");
+        heading.textContent=character.name || "Unnamed character";
+        if(isActive){
+            const activeBadge=document.createElement("span");
+            activeBadge.className="statistics-character-active";
+            activeBadge.textContent="Active";
+            heading.appendChild(activeBadge);
+        }
+        card.appendChild(heading);
+
+        const details=document.createElement("p");
+        details.className="stat";
+        details.textContent=(character.realm || "Unknown realm")+" "
+            +(character.cls || "Unknown class")
+            +" · Level "+(Number.isFinite(character.level) ? character.level : 1)
+            +" · RR"+getRealmRank(character);
+        card.appendChild(details);
+
+        if(!isActive){
+            const loadButton=document.createElement("button");
+            loadButton.type="button";
+            loadButton.textContent="Load Character";
+            loadButton.addEventListener("click",function(){
+                document.getElementById("characterSelect").value=character.characterId;
+                loadSelectedCharacter();
+            });
+            card.appendChild(loadButton);
+        }
+        list.appendChild(card);
+    });
+}
+
 function updateActiveCharacterOption(){
 
     if(!activeCharacterId || !player.name) return;
@@ -4851,6 +5778,7 @@ function awardGold(amount){
         return 0;
     }
     amount=applyRelicBonus(amount,"gold");
+    amount=applyProgressionBonus(amount,"gold");
     player.gold+=amount;
     player.statistics.goldEarned+=amount;
     return amount;
@@ -5034,6 +5962,8 @@ function craftResource(recipeName,skillName,ingredients,outputName,goldCost){
     player.gold-=goldCost;
     player.resources[outputName]++;
     awardCraftingXp(skillName,15);
+    recordDailyObjectiveProgress("craft",1);
+    recordGuildActivity("craft",1);
     setCraftingStatus("Crafted 1 "+resourceSingularLabels[outputName]+" ("+recipeName+")"
         +(goldCost ? " for "+goldCost+" Gold." : "."));
     updateUI();
@@ -5082,7 +6012,7 @@ function renderCrafting(){
     });
 }
 
-function generateItem(forcedRarity){
+function generateItem(forcedRarity,sourceTarget){
 
     const rarity=forcedRarity || rollRarity();
     const slot=rarity==="Artifact"
@@ -5094,13 +6024,31 @@ function generateItem(forcedRarity){
     const multiplier=rarityMultipliers[rarity];
     const baseStats=itemBaseStats[slot];
     const levelBonus=Math.floor((player.level-1)/10);
+    const quality=randomBetween(92,108);
+    const appearance=["Ashen","Verdant","Stormglass","Sunlit","Moonlit"]
+        [Math.floor(Math.random()*5)];
+    const unique=Boolean(sourceTarget && (
+        sourceTarget.frontierBoss
+        || Math.random()<(sourceTarget.champion ? .18 : .02)
+    ));
+    const name=unique
+        ? ["Oathkeeper's","Starforged","The Wayfarer's","Realm-Touched"]
+            [Math.floor(Math.random()*4)]+" "+baseName+" of "+sourceTarget.name
+        : rarity==="Artifact" ? baseName
+            : rarity+" "+["Keen","Stalwart","Woven","Etched"]
+                [Math.floor(Math.random()*4)]+" "+baseName;
 
     return {
-        name:rarity==="Artifact" ? baseName : rarity+" "+baseName,
+        name:name,
         slot:slot,
         rarity:rarity,
-        power:Math.floor(randomBetween(baseStats.power[0],baseStats.power[1])*multiplier)+levelBonus,
-        hp:Math.floor(randomBetween(baseStats.hp[0],baseStats.hp[1])*multiplier)+levelBonus*2
+        power:Math.floor(randomBetween(baseStats.power[0],baseStats.power[1])
+            *multiplier*quality/100)+levelBonus,
+        hp:Math.floor(randomBetween(baseStats.hp[0],baseStats.hp[1])
+            *multiplier*quality/100)+levelBonus*2,
+        quality:quality,
+        appearance:appearance,
+        unique:unique
     };
 }
 
@@ -5306,6 +6254,9 @@ function formatItemStats(item){
     const stats=[];
     if(item.power>0) stats.push("+"+item.power+" Power");
     if(item.hp>0) stats.push("+"+item.hp+" HP");
+    if(Number.isSafeInteger(item.quality)){
+        stats.push(item.quality+"% quality · "+(item.appearance || "Classic"));
+    }
     return stats.join(" · ");
 }
 
@@ -5330,9 +6281,15 @@ function equipItem(index){
     saveImportantProgress();
 }
 
-function grantItem(item){
+function grantItem(item,sourceTarget){
 
     player.loot=(player.loot || 0)+1;
+    recordBestiaryDrop(sourceTarget,item);
+    if(item.unique){
+        accountProgress.collections.uniqueItems[item.name]=true;
+        addLog("UNIQUE FIND: "+item.name+" ("+item.quality+"% quality, "
+            +item.appearance+" appearance) added to your account collection.");
+    }
     const salvageYield=getSalvageGemYield(item);
     if(player.equipment[item.slot] && isAutoSalvageEligible(item)
         && player.resources.gems+salvageYield<=resourceStackCap){
@@ -5349,7 +6306,7 @@ function grantItem(item){
     }
 
     if(item.rarity==="Artifact"){
-        addLog("ARTIFACT FOUND: Spear of Kings!");
+        addLog("ARTIFACT FOUND: "+item.name+"!");
         publishStreamEvent("artifact","Artifact found: "+item.name,"character");
     }else{
         if(player.equipment[item.slot] && isAutoSalvageEligible(item)){
@@ -5743,6 +6700,487 @@ function renderBestiary(){
         card.appendChild(button);
         championsElement.appendChild(card);
     });
+}
+
+function setMetaProgress(barId,fillId,current,total){
+    const bar=document.getElementById(barId);
+    const fill=document.getElementById(fillId);
+    const maximum=Math.max(1,total);
+    const value=Math.max(0,Math.min(maximum,current));
+    bar.setAttribute("aria-valuemax",String(maximum));
+    bar.setAttribute("aria-valuenow",String(value));
+    fill.style.width=(value/maximum*100)+"%";
+}
+
+function getBestiaryCatalogCount(){
+    return zones.length*(enemyClasses.length*(realms.length-1)+enemyNames.length);
+}
+
+function renderBestiaryCollection(){
+    const records=Object.keys(accountProgress.bestiary.records)
+        .map(function(key){
+            return accountProgress.bestiary.records[key];
+        })
+        .sort(function(a,b){
+            return b.totalKills-a.totalKills || a.name.localeCompare(b.name);
+        });
+    const count=getDiscoveredBestiaryCount();
+    const total=getBestiaryCatalogCount();
+    document.getElementById("bestiaryCollectionCount").textContent=
+        count.toLocaleString()+" / "+total.toLocaleString()+" creatures";
+    document.getElementById("bestiaryFirstKillSummary").textContent=
+        count+" bestiary entries discovered across the account.";
+    setMetaProgress("bestiaryCollectionBar","bestiaryCollectionProgress",count,total);
+
+    const list=document.getElementById("discoveredBestiaryList");
+    const renderKey=String(bestiaryDataRevision);
+    if(bestiaryCollectionRenderKey===renderKey){
+        return;
+    }
+    bestiaryCollectionRenderKey=renderKey;
+    list.textContent="";
+    if(records.length===0){
+        const empty=document.createElement("p");
+        empty.className="stat";
+        empty.textContent="Defeat a creature to unlock your first account-wide entry.";
+        list.appendChild(empty);
+        return;
+    }
+
+    records.slice(0,60).forEach(function(record){
+        const card=document.createElement("article");
+        card.className="discovered-bestiary-entry";
+        const heading=document.createElement("strong");
+        heading.textContent=record.name;
+        card.appendChild(heading);
+        const details=document.createElement("p");
+        details.className="stat";
+        const zone=zones.find(function(candidate){
+            return candidate.id===record.zoneId;
+        });
+        details.textContent=(record.realm==="Neutral" ? "" : record.realm+" ")
+            +record.cls+" · "+(zone ? zone.name : record.location)
+            +" · "+record.totalKills.toLocaleString()+" account kills";
+        card.appendChild(details);
+        const characterKills=Object.keys(record.characters).reduce(function(totalKills,id){
+            return totalKills+record.characters[id].kills;
+        },0);
+        const firstKill=document.createElement("p");
+        firstKill.className="stat";
+        const firstCharacter=characterRoster.find(function(character){
+            return character.characterId===record.firstCharacterId;
+        });
+        const characterSummaries=Object.keys(record.characters).slice(0,5).map(function(id){
+            const character=characterRoster.find(function(candidate){
+                return candidate.characterId===id;
+            });
+            const characterRecord=record.characters[id];
+            const firstDate=characterRecord.firstKillAt
+                ? new Date(characterRecord.firstKillAt).toLocaleDateString()
+                : "unknown";
+            return (character ? character.name : "Saved character")+": "
+                +characterRecord.kills+" kill(s), first on "+firstDate;
+        });
+        firstKill.textContent="First account kill: "
+            +(record.firstAccountAt ? new Date(record.firstAccountAt).toLocaleDateString() : "Unknown")
+            +" by "+(firstCharacter ? firstCharacter.name : "a saved character")
+            +" · "+characterKills.toLocaleString()+" character kills: "
+            +characterSummaries.join("; ")
+            +(Object.keys(record.characters).length>5
+                ? "; and "+(Object.keys(record.characters).length-5)+" more"
+                : "");
+        card.appendChild(firstKill);
+        const drops=document.createElement("p");
+        drops.className="stat";
+        drops.textContent="Observed drops: "+(record.drops.length
+            ? record.drops.join(", ")
+            : "None recorded yet");
+        card.appendChild(drops);
+        list.appendChild(card);
+    });
+    if(records.length>60){
+        const more=document.createElement("p");
+        more.className="stat";
+        more.textContent="Showing 60 of "+records.length.toLocaleString()+" discovered entries.";
+        list.appendChild(more);
+    }
+}
+
+function renderDailyObjective(){
+    const definition=currentDailyObjective();
+    const objective=accountProgress.dailyObjective;
+    document.getElementById("dailyObjectiveName").textContent=definition.name;
+    document.getElementById("dailyObjectiveCycle").textContent="Resets "+objective.date+" UTC";
+    document.getElementById("dailyObjectiveDescription").textContent=definition.description;
+    document.getElementById("dailyObjectiveStatus").textContent=player.name
+        ? (objective.completed
+            ? "Complete — return after the next daily reset for a new objective."
+            : objective.progress+" / "+definition.goal+" progress")
+        : "Create or select a character to make progress.";
+    document.getElementById("dailyObjectiveRewards").textContent=
+        "Rewards: "+definition.rewards;
+    setMetaProgress(
+        "dailyObjectiveProgressBar",
+        "dailyObjectiveProgress",
+        objective.progress,
+        definition.goal
+    );
+}
+
+function renderStanding(){
+    const realm=player.realm;
+    const rankIndex=realm ? getRealmStandingRankIndex(realm) : 0;
+    const rank=realmStandingRanks[rankIndex];
+    const points=realm ? accountProgress.standing.pointsByRealm[realm] || 0 : 0;
+    const nextRank=realmStandingRanks[rankIndex+1];
+    document.getElementById("standingRank").textContent=realm
+        ? (realm+" · Rank "+rank.name)
+        : "No realm selected";
+    document.getElementById("standingPoints").textContent=points.toLocaleString()
+        +" Standing";
+    if(nextRank){
+        const currentProgress=points-rank.points;
+        const required=nextRank.points-rank.points;
+        document.getElementById("standingProgressText").textContent=
+            (nextRank.points-points).toLocaleString()+" points to Rank "+nextRank.name;
+        setMetaProgress("standingProgressBar","standingProgress",currentProgress,required);
+    }else{
+        document.getElementById("standingProgressText").textContent=
+            "Maximum Realm Standing reached.";
+        setMetaProgress("standingProgressBar","standingProgress",1,1);
+    }
+    document.getElementById("standingRewardSummary").textContent=
+        "Current bonuses: +"+formatProgressionBonus(getProgressionBonusRate("xp"))
+            +" XP · +"+formatProgressionBonus(getProgressionBonusRate("gold"))
+            +" Gold · +"+formatProgressionBonus(getProgressionBonusRate("drop"))
+            +" drop chance.";
+
+    const ranksElement=document.getElementById("standingRanks");
+    const renderKey=JSON.stringify([realm,rankIndex,points]);
+    if(ranksElement.dataset.renderKey===renderKey){
+        return;
+    }
+    ranksElement.dataset.renderKey=renderKey;
+    ranksElement.textContent="";
+    realmStandingRanks.forEach(function(entry,index){
+        const card=document.createElement("article");
+        card.className="standing-rank-card"+(index<=rankIndex ? " is-earned" : "");
+        const heading=document.createElement("strong");
+        heading.textContent="Rank "+entry.name;
+        const details=document.createElement("span");
+        details.textContent=entry.points.toLocaleString()+" points"
+            +(index===2 || index===4 || index===7 || index===9
+                ? " · title/cosmetic unlock"
+                : index>0 ? " · account bonus" : " · starting rank");
+        card.append(heading,details);
+        ranksElement.appendChild(card);
+    });
+}
+
+function getUnlockedExplorationZones(){
+    if(!player.name){
+        return [];
+    }
+    let accountLevel=player.level;
+    let accountMastery=player.mastery;
+    characterRoster.forEach(function(character){
+        if(character && Number.isSafeInteger(character.level)){
+            accountLevel=Math.max(accountLevel,character.level);
+        }
+        if(character && Number.isSafeInteger(character.mastery)){
+            accountMastery=Math.max(accountMastery,character.mastery);
+        }
+    });
+    return zones.filter(function(zone){
+        return zone.minLevel!==null
+            ? accountLevel>=zone.minLevel
+            : accountLevel>=levelCap && accountMastery>=zone.masteryLevel;
+    });
+}
+
+function markExplorationLocation(zoneId,locationId){
+    const zone=zones.find(function(candidate){
+        return candidate.id===zoneId;
+    });
+    if(!player.name || !zone || !getUnlockedExplorationZones().some(function(candidate){
+        return candidate.id===zoneId;
+    }) || !explorationLandmarks.some(function(location){
+        return location.id===locationId;
+    })){
+        return;
+    }
+    const key=zoneId+":"+locationId;
+    if(accountProgress.exploration.locations[key]){
+        return;
+    }
+    accountProgress.exploration.locations[key]=true;
+    explorationDataRevision++;
+    awardExplorationExperience(10);
+    awardProgressExperience(10);
+    awardRealmStanding(player.realm,1);
+    recordDailyObjectiveProgress("exploration",1);
+    recordGuildActivity("exploration",1);
+    const zoneComplete=explorationLandmarks.every(function(location){
+        return accountProgress.exploration.locations[zoneId+":"+location.id];
+    });
+    if(zoneComplete && !accountProgress.exploration.completedZones[zoneId]){
+        accountProgress.exploration.completedZones[zoneId]=true;
+        awardExplorationExperience(25);
+        awardProgressExperience(25);
+        awardRealmStanding(player.realm,5);
+        accountProgress.collections.titles["explorer-"+zoneId]="Pathfinder of "+zone.name;
+        addLog("Exploration complete: "+zone.name
+            +" fully charted. +25 XP and +5 Realm Standing.");
+    }else{
+        addLog("Discovered "+explorationLandmarks.find(function(location){
+            return location.id===locationId;
+        }).name+" in "+zone.name+". +10 XP and +1 Realm Standing.");
+    }
+    document.getElementById("explorationStatus").textContent=
+        "Landmark discovered in "+zone.name+".";
+    updateUI();
+    saveImportantProgress();
+}
+
+function renderExploration(){
+    const unlockedZones=getUnlockedExplorationZones();
+    const select=document.getElementById("explorationZoneSelect");
+    const selectedId=Number(select.value);
+    const nextSelected=unlockedZones.some(function(zone){
+        return zone.id===selectedId
+    }) ? selectedId : (unlockedZones.length ? unlockedZones[unlockedZones.length-1].id : "");
+    const zonesRenderKey=unlockedZones.map(function(zone){
+        return zone.id;
+    }).join(",");
+    if(select.dataset.zonesRenderKey!==zonesRenderKey){
+        select.dataset.zonesRenderKey=zonesRenderKey;
+        select.textContent="";
+        unlockedZones.forEach(function(zone){
+            const option=document.createElement("option");
+            option.value=String(zone.id);
+            option.textContent=zone.name+" ("+zoneLevelLabel(zone)+")";
+            select.appendChild(option);
+        });
+    }
+    select.value=String(nextSelected);
+    select.disabled=!player.name || unlockedZones.length===0;
+
+    const maximum=unlockedZones.length*explorationLandmarks.length;
+    const discovered=getExplorationCount();
+    document.getElementById("explorationCount").textContent=
+        discovered.toLocaleString()+" / "+maximum.toLocaleString()+" locations";
+    document.getElementById("explorationBonusSummary").textContent=
+        "Bonuses: +"+formatProgressionBonus(getProgressionBonusRate("xp"))
+            +" XP · +"+formatProgressionBonus(getProgressionBonusRate("gold"))
+            +" Gold · +"+formatProgressionBonus(getProgressionBonusRate("drop"))
+            +" drop chance.";
+    setMetaProgress("explorationProgressBar","explorationProgress",discovered,maximum);
+    const rank=accountProgress.exploration.rank;
+    const xpRequirement=explorationXpRequirement(rank);
+    document.getElementById("explorationRankText").textContent=rank>=50
+        ? "Exploration Rank 50 · Maximum rank reached."
+        : "Exploration Rank "+rank+" · "+accountProgress.exploration.xp.toLocaleString()
+            +" / "+xpRequirement.toLocaleString()+" XP";
+    setMetaProgress(
+        "explorationRankProgressBar",
+        "explorationRankProgress",
+        rank>=50 ? 1 : accountProgress.exploration.xp,
+        rank>=50 ? 1 : xpRequirement
+    );
+
+    const list=document.getElementById("explorationLocationList");
+    const zone=unlockedZones.find(function(candidate){
+        return candidate.id===Number(select.value);
+    });
+    const renderKey=String(zone ? zone.id : 0)+":"+explorationDataRevision;
+    if(list.dataset.renderKey===renderKey){
+        return;
+    }
+    list.dataset.renderKey=renderKey;
+    list.textContent="";
+    if(!zone){
+        const empty=document.createElement("p");
+        empty.className="stat";
+        empty.textContent=player.name
+            ? "Reach a zone to begin exploring."
+            : "Create or select a character to reveal unlocked locations.";
+        list.appendChild(empty);
+        return;
+    }
+    explorationLandmarks.forEach(function(location){
+        const card=document.createElement("article");
+        card.className="exploration-location";
+        const heading=document.createElement("strong");
+        heading.textContent=location.name;
+        const description=document.createElement("p");
+        description.className="stat";
+        description.textContent=location.description;
+        const button=document.createElement("button");
+        const discoveredHere=Boolean(
+            accountProgress.exploration.locations[zone.id+":"+location.id]
+        );
+        button.type="button";
+        button.textContent=discoveredHere ? "Discovered" : "Discover";
+        button.disabled=discoveredHere || !player.name;
+        button.addEventListener("click",function(){
+            markExplorationLocation(zone.id,location.id);
+        });
+        card.append(heading,description,button);
+        list.appendChild(card);
+    });
+}
+
+function renderCollections(){
+    const discovered=getDiscoveredBestiaryCount();
+    const bestiaryTotal=getBestiaryCatalogCount();
+    const unlockedZones=getUnlockedExplorationZones();
+    const explorationTotal=unlockedZones.length*explorationLandmarks.length;
+    const explorationCount=getExplorationCount();
+    const uniqueCount=getUniqueItemCount();
+    const zoneCount=getZoneCompletionCount();
+    document.getElementById("collectionBestiaryCount").textContent=
+        discovered.toLocaleString()+" / "+bestiaryTotal.toLocaleString();
+    document.getElementById("collectionExplorationCount").textContent=
+        explorationCount.toLocaleString()+" / "+explorationTotal.toLocaleString();
+    document.getElementById("collectionUniqueCount").textContent=
+        uniqueCount.toLocaleString()+" unique items";
+    document.getElementById("collectionZoneCount").textContent=
+        zoneCount.toLocaleString()+" / "+zones.length.toLocaleString()+" zones";
+    setMetaProgress("collectionBestiaryBar","collectionBestiaryProgress",discovered,bestiaryTotal);
+    setMetaProgress("collectionExplorationBar","collectionExplorationProgress",
+        explorationCount,explorationTotal);
+    setMetaProgress("collectionUniqueBar","collectionUniqueProgress",uniqueCount,100);
+    setMetaProgress("collectionZoneBar","collectionZoneProgress",zoneCount,zones.length);
+
+    const unlocks=document.getElementById("collectionUnlockList");
+    const allUnlocks=[];
+    ["titles","cosmetics"].forEach(function(type){
+        Object.keys(accountProgress.collections[type]).forEach(function(key){
+            allUnlocks.push({
+                type:type==="titles" ? "Title" : "Cosmetic",
+                name:accountProgress.collections[type][key]
+            });
+        });
+    });
+    allUnlocks.sort(function(a,b){
+        return a.type.localeCompare(b.type) || a.name.localeCompare(b.name);
+    });
+    const renderKey=JSON.stringify(allUnlocks);
+    if(unlocks.dataset.renderKey===renderKey){
+        return;
+    }
+    unlocks.dataset.renderKey=renderKey;
+    unlocks.textContent="";
+    document.getElementById("collectionUnlockSummary").textContent=allUnlocks.length
+        ? allUnlocks.length+" account-wide title and cosmetic unlock(s)."
+        : "No account unlocks yet.";
+    if(allUnlocks.length===0){
+        const empty=document.createElement("p");
+        empty.className="stat";
+        empty.textContent="Earn first-kill, exploration, objective, and standing rewards to build your collection.";
+        unlocks.appendChild(empty);
+        return;
+    }
+    allUnlocks.forEach(function(unlock){
+        const item=document.createElement("span");
+        item.className="collection-unlock";
+        item.textContent=unlock.type+": "+unlock.name;
+        unlocks.appendChild(item);
+    });
+}
+
+function renderGuildProgression(){
+    const guildId=activeGuildId || accountProgress.lastGuildId;
+    const guild=activeGuildId ? availableGuilds[activeGuildId] : null;
+    let progress=accountProgress.guilds[guildId];
+    if(activeGuildId){
+        progress=ensureGuildProgress(activeGuildId,guild ? guild.name : "Guild");
+    }
+    const joined=Boolean(activeGuildId);
+    const summary=document.getElementById("guildProgressSummary");
+    const contributionButton=document.getElementById("guildContributeButton");
+    contributionButton.disabled=!joined || !player.name;
+    if(!progress){
+        summary.textContent="Guild progression is account-local and is not shared with other guild members. Join a guild and contribute resources to begin.";
+        document.getElementById("guildProgressText").textContent="";
+        document.getElementById("guildAchievementList").textContent="";
+        setMetaProgress("guildProgressBar","guildProgress",0,1);
+        return;
+    }
+    summary.textContent=progress.name+" · Guild Level "+progress.level
+        +(joined
+            ? " · Local to this account; not shared with other guild members."
+            : " · Saved guild record for this account; rejoin to contribute.");
+    const required=guildLevelRequirement(progress.level);
+    document.getElementById("guildProgressText").textContent=progress.level>=50
+        ? "Maximum Guild Level reached. "+progress.xp.toLocaleString()+" XP banked."
+        : progress.xp.toLocaleString()+" / "+required.toLocaleString()+" Guild XP";
+    setMetaProgress(
+        "guildProgressBar",
+        "guildProgress",
+        progress.level>=50 ? 1 : progress.xp,
+        progress.level>=50 ? 1 : required
+    );
+    const contributionTotal=Object.keys(progress.contributions).reduce(function(total,resource){
+        return total+progress.contributions[resource];
+    },0);
+    const achievements=[
+        {name:"Frontier Muster",earned:progress.kills>=100,progress:progress.kills+" / 100 kills"},
+        {name:"Well Supplied",earned:contributionTotal>=100,progress:contributionTotal+" / 100 resources"},
+        {name:"Guild Standard",earned:progress.level>=5,progress:"Level "+progress.level+" / 5"},
+        {name:"Realm Veterans",earned:progress.kills>=1000,progress:progress.kills+" / 1,000 kills"}
+    ];
+    const list=document.getElementById("guildAchievementList");
+    const renderKey=JSON.stringify([progress.level,progress.xp,progress.kills,
+        progress.contributions,joined]);
+    if(list.dataset.renderKey===renderKey){
+        return;
+    }
+    list.dataset.renderKey=renderKey;
+    list.textContent="";
+    achievements.forEach(function(achievement){
+        const item=document.createElement("div");
+        item.className="guild-achievement"+(achievement.earned ? " is-earned" : "");
+        const name=document.createElement("strong");
+        name.textContent=(achievement.earned ? "✓ " : "")+achievement.name;
+        const details=document.createElement("span");
+        details.textContent=achievement.progress;
+        item.append(name,details);
+        list.appendChild(item);
+    });
+}
+
+function contributeGuildResources(){
+    const resource=document.getElementById("guildContributionResource").value;
+    const amount=Number(document.getElementById("guildContributionAmount").value);
+    const status=document.getElementById("guildContributionStatus");
+    if(!player.name || !activeGuildId){
+        status.textContent="Join a guild and select a character before contributing.";
+        return;
+    }
+    if(resourceKeys.indexOf(resource)===-1 || !Number.isSafeInteger(amount)
+        || amount<1 || amount>1000){
+        status.textContent="Choose a resource and an amount from 1 to 1,000.";
+        return;
+    }
+    if(player.resources[resource]<amount){
+        status.textContent="You only have "+player.resources[resource].toLocaleString()
+            +" "+resourceLabels[resource]+".";
+        return;
+    }
+    const guild=availableGuilds[activeGuildId];
+    const progress=ensureGuildProgress(
+        activeGuildId,
+        guild ? guild.name : "Guild"
+    );
+    player.resources[resource]-=amount;
+    progress.contributions[resource]=(progress.contributions[resource] || 0)+amount;
+    addGuildExperience(amount*2);
+    status.textContent="Contributed "+amount.toLocaleString()+" "
+        +resourceLabels[resource]+" to "+progress.name
+        +". Guild progression is only saved to this account.";
+    updateUI();
+    saveImportantProgress();
 }
 
 function formatArenaTime(milliseconds){
@@ -7084,6 +8522,7 @@ function updateUI(){
     const maxHp=playerMaxHp();
     const displayName=getCharacterDisplayName();
     if(player.hp>maxHp) player.hp=maxHp;
+    document.body.dataset.realm=player.realm ? player.realm.toLowerCase() : "";
 
     document.getElementById("charInfo").innerText=player.name
         ? displayName+" — "+player.realm+" "+player.cls
@@ -7128,6 +8567,7 @@ function updateUI(){
     document.getElementById("paperdollPower").innerText=playerPower();
     document.getElementById("paperdollHp").innerText=player.name ? player.hp+"/"+maxHp : "--";
     updateActiveCharacterOption();
+    renderCharacterRoster();
     document.getElementById("rr").innerText =
     getRealmRank();
 
@@ -7224,6 +8664,12 @@ function updateUI(){
     renderRelics();
     renderBattlefield();
     renderBestiary();
+    renderBestiaryCollection();
+    renderDailyObjective();
+    renderStanding();
+    renderExploration();
+    renderCollections();
+    renderGuildProgression();
     renderCrafting();
     renderGemMerchant();
     renderRvrArena();
@@ -7344,7 +8790,7 @@ function xpTick(){
     trackPlaytime();
     if(!player.name) return;
 
-    const earnedXp=applyRelicBonus(5,"xp");
+    const earnedXp=applyProgressionBonus(applyRelicBonus(5,"xp"),"xp");
     awardGold(2);
     let majorProgress=false;
 
@@ -7467,12 +8913,346 @@ function recordZoneKill(target){
     player.zoneKills[zone.id]=progress;
     if(previous<zoneQuestKillGoal && progress===zoneQuestKillGoal){
         addLog("Frontier quest complete: "+zone.name+" is secured. Zone achievement unlocked!");
+        return zone;
+    }
+    return null;
+}
+
+function getBestiaryKey(target){
+    return encodeURIComponent(JSON.stringify([
+        target.name,
+        target.realm,
+        target.cls,
+        target.zoneId,
+        Boolean(target.frontierBoss)
+    ]));
+}
+
+function getDiscoveredBestiaryCount(){
+    return Object.keys(accountProgress.bestiary.records).length;
+}
+
+function getExplorationCount(){
+    return Object.keys(accountProgress.exploration.locations).length;
+}
+
+function getZoneCompletionCount(){
+    return Object.keys(accountProgress.exploration.zoneQuestCompletions).length;
+}
+
+function awardExplorationExperience(amount){
+    if(!Number.isSafeInteger(amount) || amount<=0
+        || accountProgress.exploration.rank>=50){
+        return;
+    }
+    accountProgress.exploration.xp+=amount;
+    while(accountProgress.exploration.rank<50
+        && accountProgress.exploration.xp
+            >=explorationXpRequirement(accountProgress.exploration.rank)){
+        accountProgress.exploration.xp-=
+            explorationXpRequirement(accountProgress.exploration.rank);
+        accountProgress.exploration.rank++;
+        addLog("Exploration Rank "+accountProgress.exploration.rank+" reached.");
+    }
+}
+
+function getUniqueItemCount(){
+    return Object.keys(accountProgress.collections.uniqueItems).length;
+}
+
+function getRealmStandingRankIndex(realm){
+    const points=accountProgress.standing.pointsByRealm[realm] || 0;
+    let rankIndex=0;
+    realmStandingRanks.forEach(function(rank,index){
+        if(points>=rank.points){
+            rankIndex=index;
+        }
+    });
+    return rankIndex;
+}
+
+function awardProgressExperience(amount){
+    if(!player.name || !Number.isSafeInteger(amount) || amount<=0
+        || player.level>=levelCap){
+        return 0;
+    }
+
+    amount=applyProgressionBonus(amount,"xp");
+    let remaining=amount;
+    let awarded=0;
+    while(remaining>0 && player.level<levelCap){
+        const required=levelRequirement();
+        const needed=required-player.xp;
+        const gained=Math.min(remaining,needed);
+        player.xp+=gained;
+        remaining-=gained;
+        awarded+=gained;
+        if(player.xp>=required){
+            const previousZone=getZoneForLevel(player.level);
+            player.xp=0;
+            player.level++;
+            if(player.activeZoneId===previousZone.id){
+                player.activeZoneId=null;
+            }
+            addLog(player.name+" reached level "+player.level+".");
+        }
+    }
+    return awarded;
+}
+
+function awardRealmStanding(realm,amount){
+    if(realms.indexOf(realm)===-1 || !Number.isSafeInteger(amount) || amount<=0){
+        return 0;
+    }
+    const previousRank=getRealmStandingRankIndex(realm);
+    accountProgress.standing.pointsByRealm[realm]=
+        (accountProgress.standing.pointsByRealm[realm] || 0)+amount;
+    const newRank=getRealmStandingRankIndex(realm);
+    if(newRank>previousRank){
+        for(let rank=previousRank+1;rank<=newRank;rank++){
+            if(rank>=2){
+                const titleKey="standing-"+realm.toLowerCase()+"-"+realmStandingRanks[rank].name;
+                accountProgress.collections.titles[titleKey]=
+                    realmStandingRanks[rank].name+" "+realm+" Vanguard";
+            }
+            if(rank===4 || rank===7 || rank===9){
+                const cosmeticKey="realm-standard-"+realm.toLowerCase()+"-"+rank;
+                accountProgress.collections.cosmetics[cosmeticKey]=
+                    realm+" Standard · Standing "+realmStandingRanks[rank].name;
+            }
+        }
+        if(player.name){
+            addLog(realm+" Standing reached Rank "
+                +realmStandingRanks[newRank].name+".");
+        }
+    }
+    return amount;
+}
+
+function currentDailyObjective(){
+    const date=new Date().toISOString().slice(0,10);
+    const dayNumber=Math.floor(Date.parse(date+"T00:00:00Z")/86400000);
+    const definition=dailyObjectiveDefinitions[dayNumber%dailyObjectiveDefinitions.length];
+    if(accountProgress.dailyObjective.date!==date
+        || accountProgress.dailyObjective.id!==definition.id){
+        accountProgress.dailyObjective={
+            date:date,
+            id:definition.id,
+            progress:0,
+            completed:false
+        };
+        saveGame();
+    }
+    return definition;
+}
+
+function recordDailyObjectiveProgress(type,amount){
+    const definition=currentDailyObjective();
+    const objective=accountProgress.dailyObjective;
+    if(definition.type!==type || objective.completed
+        || !Number.isSafeInteger(amount) || amount<=0){
+        return false;
+    }
+    objective.progress=Math.min(definition.goal,objective.progress+amount);
+    if(objective.progress<definition.goal){
+        return false;
+    }
+
+    objective.completed=true;
+    const standingReward=definition.id==="champion-hunt" ? 20 : 15;
+    const goldReward=definition.id==="champion-hunt" ? 60 : 40;
+    const xpReward=definition.id==="champion-hunt" ? 75 : 50;
+    awardRealmStanding(player.realm,standingReward);
+    awardGold(goldReward);
+    awardProgressExperience(xpReward);
+    accountProgress.collections.cosmetics["daily-"+definition.id]=
+        definition.name+" Keepsake";
+    addLog("World objective complete: "+definition.name
+        +"! +"+xpReward+" XP, +"+goldReward+" Gold, +"+standingReward+" Standing.");
+    saveImportantProgress();
+    return true;
+}
+
+function guildLevelRequirement(level){
+    return 100+Math.max(0,level-1)*75;
+}
+
+function ensureGuildProgress(guildId,guildName){
+    if(!guildId){
+        return null;
+    }
+    let progress=accountProgress.guilds[guildId];
+    if(!progress){
+        progress={
+            name:guildName || "Guild",
+            level:1,
+            xp:0,
+            kills:0,
+            contributions:{ore:0,herbs:0,wood:0,gems:0,potions:0}
+        };
+        accountProgress.guilds[guildId]=progress;
+    }else if(guildName && guildName!=="Guild"){
+        progress.name=guildName.slice(0,80);
+    }
+    accountProgress.lastGuildId=guildId;
+    return progress;
+}
+
+function activeGuildProgress(){
+    return accountProgress.guilds[activeGuildId] || null;
+}
+
+function addGuildExperience(amount){
+    if(!activeGuildId || !Number.isSafeInteger(amount) || amount<=0){
+        return;
+    }
+    const guild=availableGuilds[activeGuildId];
+    const progress=ensureGuildProgress(
+        activeGuildId,
+        guild ? guild.name : "Guild"
+    );
+    progress.xp+=amount;
+    while(progress.level<50 && progress.xp>=guildLevelRequirement(progress.level)){
+        progress.xp-=guildLevelRequirement(progress.level);
+        progress.level++;
+        const cosmeticKey="guild-banner-"+activeGuildId+"-"+progress.level;
+        if(progress.level===3 || progress.level===5 || progress.level===10){
+            accountProgress.collections.cosmetics[cosmeticKey]=
+                progress.name+" Banner · Guild Level "+progress.level;
+        }
+        addLog(progress.name+" reached Guild Level "+progress.level+".");
+    }
+}
+
+function recordGuildActivity(type,amount){
+    if(!activeGuildId){
+        return;
+    }
+    const progress=ensureGuildProgress(
+        activeGuildId,
+        availableGuilds[activeGuildId] ? availableGuilds[activeGuildId].name : "Guild"
+    );
+    if(type==="kills"){
+        progress.kills+=amount;
+    }
+    addGuildExperience(type==="kills" ? Math.max(1,amount) : 1);
+}
+
+function getProgressionBonusRate(type){
+    const rank=player.realm ? getRealmStandingRankIndex(player.realm) : 0;
+    const explorationRank=accountProgress.exploration.rank-1;
+    const explored=getExplorationCount();
+    const creatures=getDiscoveredBestiaryCount();
+    const guild=activeGuildProgress();
+    const guildLevels=guild ? guild.level-1 : 0;
+    if(type==="xp"){
+        return Math.min(.08,rank*.002+explorationRank*.001
+            +Math.floor(explored/30)*.001+guildLevels*.001);
+    }
+    if(type==="gold"){
+        return Math.min(.08,rank*.001+explorationRank*.001
+            +Math.floor(explored/20)*.001+guildLevels*.002);
+    }
+    if(type==="drop"){
+        return Math.min(.12,Math.floor(creatures/25)*.005
+            +Math.floor(explored/40)*.003+explorationRank*.001+guildLevels*.003);
+    }
+    return 0;
+}
+
+function formatProgressionBonus(rate){
+    return (rate*100).toFixed(1)+"%";
+}
+
+function applyProgressionBonus(amount,type){
+    const rate=getProgressionBonusRate(type);
+    if(rate<=0 || !Number.isSafeInteger(amount) || amount<=0){
+        return amount;
+    }
+    const accrued=(accountProgress.bonusRemainders[type] || 0)+amount*rate;
+    const bonus=Math.floor(accrued+1e-9);
+    accountProgress.bonusRemainders[type]=Math.max(0,accrued-bonus);
+    return amount+bonus;
+}
+
+function recordBestiaryKill(target){
+    const key=getBestiaryKey(target);
+    let record=accountProgress.bestiary.records[key];
+    if(!record){
+        record={
+            name:target.name,
+            realm:target.realm,
+            cls:target.cls,
+            zoneId:target.zoneId,
+            location:target.zone,
+            totalKills:0,
+            firstAccountAt:0,
+            firstCharacterId:"",
+            characters:Object.create(null),
+            drops:[]
+        };
+        accountProgress.bestiary.records[key]=record;
+    }
+
+    const characterId=player.characterId || activeCharacterId;
+    let characterKills=record.characters[characterId];
+    if(!characterKills){
+        characterKills={kills:0,firstKillAt:0};
+        record.characters[characterId]=characterKills;
+    }
+    const firstAccountKill=record.totalKills===0;
+    const firstCharacterKill=characterKills.kills===0;
+    const now=Date.now();
+    if(firstAccountKill){
+        record.firstAccountAt=now;
+        record.firstCharacterId=characterId;
+        accountProgress.collections.titles["first-hunter"]=
+            "First Hunter";
+        awardProgressExperience(50);
+        addLog("FIRST ACCOUNT KILL: "+target.name+" in "+target.zone
+            +"! Bestiary entry unlocked; +50 XP.");
+    }else if(firstCharacterKill){
+        awardProgressExperience(25);
+        addLog("First kill for "+player.name+": "+target.name
+            +" in "+target.zone+". +25 XP.");
+    }
+    if(firstCharacterKill){
+        characterKills.firstKillAt=now;
+    }
+    characterKills.kills++;
+    record.totalKills++;
+    bestiaryDataRevision++;
+    return {firstAccountKill:firstAccountKill,firstCharacterKill:firstCharacterKill,key:key};
+}
+
+function recordBestiaryDrop(target,item){
+    if(!target || !item || typeof item.name!=="string"){
+        return;
+    }
+    const record=accountProgress.bestiary.records[getBestiaryKey(target)];
+    if(record && record.drops.indexOf(item.name)===-1 && record.drops.length<6){
+        record.drops.push(item.name);
+        bestiaryDataRevision++;
     }
 }
 
 function resolvePveKill(target){
     player.kills=(player.kills || 0)+1;
-    recordZoneKill(target);
+    const firstKills=recordBestiaryKill(target);
+    const completedZone=recordZoneKill(target);
+    if(completedZone
+        && !accountProgress.exploration.zoneQuestCompletions[completedZone.id]){
+        accountProgress.exploration.zoneQuestCompletions[completedZone.id]=true;
+        awardRealmStanding(player.realm,20);
+        awardProgressExperience(100);
+        accountProgress.collections.titles["zone-journey"]=
+            "Frontier Wayfinder";
+        addLog("First account completion: "+completedZone.name
+            +" secured. +100 XP and +20 Realm Standing.");
+    }
+    awardRealmStanding(player.realm,firstKills.firstAccountKill ? 3 : 1);
+    recordDailyObjectiveProgress("kills",1);
+    recordGuildActivity("kills",target.frontierBoss ? 3 : 1);
     if(player.kills%5===0){
         advanceRealmWar();
     }
@@ -7486,16 +9266,20 @@ function resolvePveKill(target){
     const rpAwarded=awardRealmPoints(rpGain);
 
     if(isFrontierBoss){
+        recordDailyObjectiveProgress("boss",1);
         player.statistics.bossKills++;
         const goldAwarded=awardGold(frontierBossGoldReward);
         addLog("Defeated Elite Raid Boss "+target.name+"! +"+goldAwarded
             +" Gold and +"+rpAwarded+" Realm Points"+(hasRealmBonus ? " (including the 10% realm bonus)." : "."));
-        grantItem(generateItem("Epic"));
+        grantItem(generateItem("Epic",target),target);
     }else{
         addLog("Defeated "+target.name+"! +"+rpAwarded+" Realm Points"
             +(hasRealmBonus ? " (including the 10% realm bonus)." : "."));
-        if(Math.random()>0.7){
-            grantItem(generateItem());
+        if(target.champion){
+            recordDailyObjectiveProgress("boss",1);
+        }
+        if(Math.random()<Math.min(.65,.3+getProgressionBonusRate("drop"))){
+            grantItem(generateItem(undefined,target),target);
         }
     }
 
@@ -7506,6 +9290,8 @@ function resolvePveKill(target){
     }
     if(target.champion || target.frontierBoss || player.kills%5===0){
         saveImportantProgress();
+    }else{
+        saveGame();
     }
 }
 
@@ -7647,6 +9433,7 @@ function saveGame(){
       JSON.stringify({
           characters:characterRoster,
           activeCharacterId:activeCharacterId,
+          accountProgress:accountProgress,
           raidTeamIds:raidTeamIds,
           eliteRaidProgress:eliteRaidProgress,
           eliteRaidRun:eliteRaidRun
@@ -7660,6 +9447,7 @@ function loadGame(){
     player=createDefaultPlayer();
     characterRoster=[];
     activeCharacterId="";
+    accountProgress=createDefaultAccountProgress();
     raidTeamIds=[];
     eliteRaidProgress={};
     eliteRaidRun=null;
@@ -7667,6 +9455,7 @@ function loadGame(){
     if(save){
 
         const savedData=JSON.parse(save);
+        accountProgress=normalizeAccountProgress(savedData.accountProgress);
         if(Array.isArray(savedData.characters)){
             characterRoster=savedData.characters.filter(function(character){
                 return character && typeof character==="object";
@@ -7928,6 +9717,7 @@ function cloudSavePayload(revision,savedAt){
     return {
         characters:characterRoster,
         activeCharacterId:activeCharacterId,
+        accountProgress:accountProgress,
         raidTeamIds:raidTeamIds,
         eliteRaidProgress:eliteRaidProgress,
         eliteRaidRun:eliteRaidRun,
@@ -8139,6 +9929,7 @@ function resetActiveGuild(){
     document.getElementById("guildMessages").textContent="";
     updateGuildDirectoryButtons();
     updateGuildControls();
+    renderGuildProgression();
 }
 
 function clearGuildListeners(){
@@ -8281,11 +10072,13 @@ async function openGuild(guildId,guildData){
 
         stopGuildMessagesListener();
         activeGuildId=guildId;
+        ensureGuildProgress(guildId,guild.name);
         document.getElementById("guildChatTitle").textContent=guild.name+" Chat";
         document.getElementById("guildChatPanel").hidden=false;
         document.getElementById("guildMessages").textContent="Loading messages...";
         updateGuildDirectoryButtons();
         updateGuildControls();
+        renderGuildProgression();
 
         const messagesQuery=firebaseModules.query(
             firebaseModules.ref(firebaseDatabase,"guilds/"+guildId+"/messages"),
@@ -8551,6 +10344,7 @@ async function restoreFromCloud(){
             return;
         }
 
+        accountProgress=normalizeAccountProgress(savedData.accountProgress);
         characterRoster=cloudCharacters.map(function(character){
             const restored=Object.assign(createDefaultPlayer(),character);
             if(!restored.characterId){
