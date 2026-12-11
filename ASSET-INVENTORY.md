@@ -16,6 +16,7 @@ The supplied asset set was scanned recursively, so counts include nested files. 
 ## Integrated selection
 
 - `assets/ui/` contains the compressed launcher panorama and tiled background, the original launcher logo, and the MarLaf logo used in the header.
+- `assets/ui/courtyard-stone.jpg` is a seamless stone texture derived from the user-supplied courtyard screenshot.
 - `assets/gameplay/icons/` contains six 32×32 PNG crops from `wpn_1000.bmp` and `itm_1200.bmp`, used by the equipment slots and inventory.
 - `assets/gameplay/portraits/` contains five 64×64 class/creature portrait crops from the supplied combat icon atlas.
 - `assets/gameplay/maps/albion-regions.png` is a browser-ready conversion of `ui/maps/r001.dds` (DXT1, 256×256), shown in the World tab as the Albion region map.

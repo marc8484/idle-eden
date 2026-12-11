@@ -3042,6 +3042,249 @@ input:focus,select:focus,button:focus-visible{
 .collection-unlock{
     min-width:0;
 }
+
+/* Courtyard stone and understated, classic MMO controls. */
+:root{
+    --stone:#29292a;
+    --stone-deep:#161719;
+    --bronze:#554a3f;
+    --bronze-light:#a89c8d;
+    --gold:#ddd8cb;
+    --ivory:#eeeae2;
+    --text-muted:#c1bdb5;
+    --jade:#91b3a1;
+    --signal:#a7bac1;
+}
+
+body{
+    background-color:#27262a;
+    background-image:
+        linear-gradient(rgba(18,19,21,.58),rgba(15,16,18,.72)),
+        url("assets/ui/courtyard-stone.jpg");
+    background-size:cover,270px 300px;
+    color:var(--ivory);
+}
+
+body::before,body::after,.panel::before,.panel::after,.game-header h1::after{
+    display:none;
+}
+
+.realm-banner[hidden],.combat-scene-sprite[hidden]{
+    display:none;
+}
+
+.game-header{
+    border:1px solid #6b6053;
+    border-radius:0;
+    background:
+        linear-gradient(90deg,rgba(17,17,18,.94),rgba(25,24,24,.62) 58%,rgba(17,17,18,.88)),
+        url("assets/ui/frontier-header.jpg") center/cover no-repeat;
+    box-shadow:inset 0 0 0 2px rgba(27,24,22,.75),0 3px 8px rgba(0,0,0,.5);
+}
+
+h1,h2,h3,.game-title-text{
+    font-family:Georgia,"Times New Roman",serif;
+    letter-spacing:normal;
+    text-shadow:0 1px 2px #000;
+}
+
+.game-title-text{
+    color:#eeeae2;
+    font-size:clamp(1.3rem,2.4vw,1.8rem);
+    letter-spacing:.04em;
+    text-transform:none;
+}
+
+.game-header-kicker,.game-tab-label{
+    color:#c7beb0;
+    font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:.72rem;
+    letter-spacing:.06em;
+}
+
+.panel,.panel:hover,#panel-combat{
+    border:1px solid #625a50;
+    border-radius:0;
+    background:rgba(22,22,23,.94);
+    box-shadow:inset 0 0 0 2px rgba(9,9,10,.5),0 3px 8px rgba(0,0,0,.4);
+}
+
+.panel h2{
+    border-bottom-color:#514b43;
+}
+
+button,button:hover{
+    color:#eeeae2;
+    font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+    background:linear-gradient(#4b4945,#292927);
+    border:1px solid #777066;
+    border-radius:2px;
+    box-shadow:inset 0 1px rgba(255,255,255,.09),0 1px 2px #090909;
+    transform:none;
+}
+
+button:hover{
+    color:#fff;
+    background:linear-gradient(#5c5b55,#393a36);
+    border-color:#a59b8c;
+}
+
+button::after{
+    display:none;
+}
+
+input,select{
+    color:var(--ivory);
+    background:#171819;
+    border-color:#756c60;
+    border-radius:2px;
+}
+
+input:focus,select:focus,button:focus-visible{
+    outline:2px solid #b5d3c4;
+    outline-offset:2px;
+    box-shadow:none;
+}
+
+.character-overview{
+    grid-template-columns:minmax(180px,1fr) minmax(0,2fr);
+    gap:8px 18px;
+}
+
+.stat-chips{
+    gap:4px 12px;
+}
+
+.stat-chip,.stat-chip:hover{
+    padding:3px 0;
+    color:var(--text-muted);
+    background:none;
+    border:0;
+    border-radius:0;
+    box-shadow:none;
+    transform:none;
+}
+
+.stat-chip strong{
+    color:#f0ede7;
+}
+
+#journeySummary{
+    grid-column:1 / -1;
+    padding-top:7px;
+    border-top:1px solid #4a453e;
+}
+
+.game-tabs{
+    gap:8px;
+    padding:10px 12px;
+    border:1px solid #625a50;
+    border-radius:0;
+    background:rgba(22,22,23,.94);
+    box-shadow:inset 0 0 0 2px rgba(9,9,10,.5),0 3px 8px rgba(0,0,0,.4);
+}
+
+.game-tab-group{
+    border-left-color:#4b453d;
+}
+
+.game-tab-label{
+    display:flex;
+    align-items:center;
+    gap:7px;
+}
+
+.game-tab-label::before{
+    content:"";
+    width:24px;
+    height:24px;
+    flex:0 0 24px;
+    background:center/contain no-repeat url("assets/gameplay/icons/weapon.png");
+    image-rendering:pixelated;
+}
+
+.game-tab-group:nth-child(2) .game-tab-label::before{background-image:url("assets/gameplay/icons/helm.png");}
+.game-tab-group:nth-child(3) .game-tab-label::before{background-image:url("assets/gameplay/icons/boots.png");}
+.game-tab-group:nth-child(4) .game-tab-label::before{background-image:url("assets/gameplay/icons/ring.png");}
+
+.game-tab-buttons{
+    gap:1px 6px;
+}
+
+.game-tabs button,.game-tabs button:hover{
+    padding:6px 7px;
+    color:#d5d0c8;
+    font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+    font-weight:normal;
+    letter-spacing:normal;
+    background:transparent;
+    border:1px solid transparent;
+    border-radius:0;
+    box-shadow:none;
+    white-space:normal;
+}
+
+.game-tabs button:hover{
+    color:#fff;
+    background:#363634;
+    border-color:#615b50;
+}
+
+.game-tabs button[aria-current="page"]{
+    color:#fff;
+    font-weight:bold;
+    background:#373c39;
+    border-color:#777a70;
+    box-shadow:inset 3px 0 var(--realm-accent);
+}
+
+.combatant,.combatant:hover{
+    background:rgba(12,13,14,.45);
+    border:1px solid #504c45;
+    border-radius:0;
+    box-shadow:none;
+}
+
+.combat-scene{
+    border-color:#5b554c;
+    border-radius:0;
+    background:
+        linear-gradient(rgba(20,21,23,.55),rgba(12,13,14,.8)),
+        url("assets/ui/courtyard-stone.jpg") center/270px 300px;
+}
+
+.combat-scene::before{background:none;}
+.combat-scene::after{
+    background:linear-gradient(#50493e,#171716);
+    border-top-color:#777064;
+}
+
+.standing-rank-card,.exploration-location,.collection-progress-card,
+.discovered-bestiary-entry,.guild-achievement,.collection-unlock{
+    border-color:#514c45;
+    border-radius:0;
+    background:rgba(11,12,13,.4);
+}
+
+.meta-progress-track{
+    border-color:#756c60;
+    border-radius:2px;
+    background:#111213;
+}
+
+@media(max-width:700px){
+    .character-overview{grid-template-columns:1fr;}
+    .game-tabs{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .game-tab-group,.game-tab-group:nth-child(n){
+        padding:7px 4px 2px;
+        border-top:1px solid #4b453d;
+        border-left:0;
+    }
+    .game-tab-group:nth-child(-n+2){border-top:0;}
+    .game-tab-group:nth-child(even){border-left:1px solid #4b453d;}
+    .game-tab-buttons{grid-template-columns:1fr;}
+    .game-tabs button{padding:8px 7px;}
+}
 </style>
 </head>
 
@@ -3053,7 +3296,7 @@ input:focus,select:focus,button:focus-visible{
             <img class="game-logo" src="assets/ui/marlaf-logo.png" alt="MarLaf: Flame Can Do">
             <span class="game-brand-copy">
                 <span class="game-title-text">Idle Eden</span>
-                <span class="game-header-kicker">Realm Network // Frontier Access</span>
+                <span class="game-header-kicker">Adventures in the Realms</span>
             </span>
         </h1>
         <div class="character-selector header-character-selector">
@@ -3091,7 +3334,7 @@ input:focus,select:focus,button:focus-visible{
 
     <nav class="game-tabs" aria-label="Game sections">
         <div class="game-tab-group" role="group" aria-label="Field operations">
-            <span class="game-tab-label">01 // Field Operations</span>
+            <span class="game-tab-label">Battle</span>
             <div class="game-tab-buttons">
                 <button type="button" id="tab-combat" aria-controls="panel-combat" aria-current="page" onclick="showGamePanel('combat')">Combat</button>
                 <button type="button" id="tab-rvr" aria-controls="panel-rvr" onclick="showGamePanel('rvr')">RvR</button>
@@ -3101,7 +3344,7 @@ input:focus,select:focus,button:focus-visible{
             </div>
         </div>
         <div class="game-tab-group" role="group" aria-label="Character progression">
-            <span class="game-tab-label">02 // Progression</span>
+            <span class="game-tab-label">Adventurer</span>
             <div class="game-tab-buttons">
                 <button type="button" id="tab-crafting" aria-controls="panel-crafting" onclick="showGamePanel('crafting')">Crafting</button>
                 <button type="button" id="tab-merchant" aria-controls="panel-merchant" onclick="showGamePanel('merchant')">Gem Merchant</button>
@@ -3110,7 +3353,7 @@ input:focus,select:focus,button:focus-visible{
             </div>
         </div>
         <div class="game-tab-group" role="group" aria-label="World and community">
-            <span class="game-tab-label">03 // Frontier</span>
+            <span class="game-tab-label">Frontier</span>
             <div class="game-tab-buttons">
                 <button type="button" id="tab-world" aria-controls="panel-world" onclick="showGamePanel('world')">World</button>
                 <button type="button" id="tab-bestiary" aria-controls="panel-bestiary" onclick="showGamePanel('bestiary')">Bestiary</button>
@@ -3119,7 +3362,7 @@ input:focus,select:focus,button:focus-visible{
             </div>
         </div>
         <div class="game-tab-group" role="group" aria-label="Records and settings">
-            <span class="game-tab-label">04 // Chronicle</span>
+            <span class="game-tab-label">Chronicle</span>
             <div class="game-tab-buttons">
                 <button type="button" id="tab-collections" aria-controls="panel-collections" onclick="showGamePanel('collections')">Collections</button>
                 <button type="button" id="tab-statistics" aria-controls="panel-statistics" onclick="showGamePanel('statistics')">Statistics</button>
